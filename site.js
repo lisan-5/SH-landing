@@ -1,0 +1,220 @@
+'use strict';
+
+const one = (selector) => document.querySelector(selector);
+const all = (selector) => [...document.querySelectorAll(selector)];
+const header = one('header');
+const menu = one('.toggle');
+const finder = one('#finder');
+const detail = one('#detail');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function setMenu(open) {
+  header.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.querySelector('use').setAttribute('href', open ? '#close' : '#menu');
+}
+
+function updateHeader() {
+  header.classList.toggle('small', window.scrollY > 42);
+}
+
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+menu.addEventListener('click', (event) => {
+  setMenu(!header.classList.contains('open'));
+  if (event.detail === 0 && header.classList.contains('open')) {
+    one('#links a').focus();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('focusin', (event) => {
+  if (!header.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && header.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+matchMedia('(max-width: 860px)').addEventListener('change', () => setMenu(false));
+
+for (const dialog of all('dialog')) {
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    const r = dialog.getBoundingClientRect();
+    if (
+      event.target === dialog &&
+      (event.clientX < r.left ||
+        event.clientX > r.right ||
+        event.clientY < r.top ||
+        event.clientY > r.bottom)
+    )
+      dialog.close();
+  });
+}
+
+// All changes to the sample store stay on this device.
+const collection = {
+  daisy: ['Smiling daisy', 'Lilac', 'Golden yellow', 'Deep purple', 'Natural canvas'],
+  alpine: ['Mountain sunrise', 'Forest green', 'Burnt orange', 'Ocean blue', 'Natural canvas'],
+  track: ['Winged sneaker', 'Heather gray', 'Navy', 'Washed red', 'Natural canvas'],
+};
+const products = all('[data-item]');
+let productIndex = 0;
+const root = document.documentElement;
+one('#variants').append(one('.choices').cloneNode(true));
+
+function describeProduct() {
+  const design = collection[root.dataset.design];
+  const title = products[productIndex].querySelector('.name').textContent;
+  one('#product-title').textContent = title;
+  one('#caption').textContent = design[productIndex + 1] + ' · ' + design[0];
+  one('.zoom .piece').className = 'piece ' + products[productIndex].dataset.item;
+}
+
+products.forEach((product, index) => {
+  product.setAttribute('aria-haspopup', 'dialog');
+  product.addEventListener('click', () => {
+    productIndex = index;
+    describeProduct();
+    detail.showModal();
+    detail.scrollTop = 0;
+  });
+});
+
+for (const filter of all('[data-group]')) {
+  filter.addEventListener('click', () => {
+    for (const button of all('[data-group]')) button.setAttribute('aria-pressed', button === filter);
+    for (const product of products) {
+      product.hidden =
+        filter.dataset.group !== 'all' && product.dataset.category !== filter.dataset.group;
+    }
+    one('#update').textContent = products.filter((p) => !p.hidden).length + ' items shown';
+  });
+}
+
+for (const button of all('[data-look]')) {
+  button.addEventListener('click', () => {
+    const design = button.dataset.look;
+    if (design === root.dataset.design && !root.hasAttribute('data-custom')) return;
+    root.removeAttribute('data-custom');
+    root.dataset.design = design;
+    for (const option of all('[data-look]'))
+      option.setAttribute('aria-pressed', option.dataset.look === design);
+    describeProduct();
+    one('#update').textContent = collection[design][0] + ' applied to all items';
+    if (!reducedMotion.matches) {
+      all('.shelf .piece, .zoom .piece').forEach((piece, i) => {
+        piece.animate(
+          [
+            { opacity: 0.3, transform: 'scale(.94)' },
+            { opacity: 1, transform: 'scale(1)' },
+          ],
+          { duration: 320, delay: detail.open ? 0 : i * 40, easing: 'ease-out', fill: 'backwards' },
+        );
+      });
+    }
+  });
+}
+
+const volume = one('#quantity');
+const markup = one('#markup');
+const usd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+function estimate() {
+  for (const slider of [volume, markup]) {
+    const fraction =
+      (slider.valueAsNumber - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
+    slider.style.setProperty('--percent', fraction * 100 + '%');
+  }
+  one('#units').value = volume.valueAsNumber.toLocaleString('en-US');
+  one('#dollars').value = usd.format(markup.valueAsNumber);
+  markup.setAttribute('aria-valuetext', one('#dollars').value);
+  one('#total').value = usd.format(volume.valueAsNumber * markup.valueAsNumber);
+}
+volume.addEventListener('input', estimate);
+markup.addEventListener('input', estimate);
+estimate();
+
+// Use the same public store index as Spirit Hero's current Shopify storefront.
+const query = one('#query');
+const message = one('#message');
+const results = one('.matches');
+let timer;
+let request;
+
+function stopSearch() {
+  clearTimeout(timer);
+  request?.abort();
+  request = null;
+}
+
+function storeLink(store) {
+  const link = document.createElement('a');
+  link.href = 'https://spirithero.com/collections/' + encodeURIComponent(store.shop_collection_handle);
+  link.textContent = store.store_name;
+  link.append(one('.actions svg').cloneNode(true));
+  return link;
+}
+
+async function searchStores(term) {
+  const url = new URL('https://app.spirithero.com/process-on-request.php');
+  url.search = new URLSearchParams({ stkn: '', rfor: 'search_collection', search: term });
+  const current = new AbortController();
+  request = current;
+  const timeout = setTimeout(() => current.abort(), 8500);
+  try {
+    const response = await fetch(url, {
+      signal: current.signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
+    if (!response.ok) throw new Error('Store search unavailable');
+    const data = await response.json();
+    if (current !== request) return;
+    const stores = (data.storeData || []).filter(
+      (item) => item.store_name && item.shop_collection_handle,
+    );
+    results.replaceChildren(...stores.map(storeLink));
+    message.textContent = stores.length
+      ? stores.length + (stores.length === 1 ? ' store found' : ' stores found')
+      : 'No matching stores. Try a shorter name or check your organizer’s link.';
+  } catch {
+    if (current === request)
+      message.textContent = 'Search is unavailable right now. Try again or use the directory below.';
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+query.addEventListener('input', () => {
+  stopSearch();
+  results.replaceChildren();
+  const term = query.value.trim();
+  if (term.length < 2) {
+    message.textContent = term ? 'Enter at least two letters.' : '';
+    return;
+  }
+  message.textContent = 'Searching…';
+  timer = setTimeout(() => searchStores(term), 320);
+});
+
+for (const button of all('[data-search]')) {
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.addEventListener('click', () => {
+    if (header.classList.contains('open')) menu.focus();
+    finder.showModal();
+    query.focus();
+  });
+}
+finder.addEventListener('close', () => {
+  stopSearch();
+  results.replaceChildren();
+  message.textContent = '';
+  query.value = '';
+});

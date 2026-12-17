@@ -1,0 +1,7 @@
+.vercel/
+node_modules/
+.env*
+.DS_Store
+Thumbs.db
+assets/display.woff2
+assets/Bricolage-LICENSE.txt
