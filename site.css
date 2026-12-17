@@ -1,4 +1,10 @@
 @font-face {
+  font-family: Manrope;
+  src: url(assets/manrope.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
   font-family: Lettering;
   font-style: italic;
   src: url(assets/fraunces.woff2) format('woff2');
@@ -311,6 +317,128 @@ nav a:hover {
     inset 0 0 6px #1808204d,
     0 0 0 1px #fffd;
 }
+
+#links {
+  gap: clamp(10px, 1.65vw, 32px);
+  white-space: nowrap;
+}
+#links :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 0.36em;
+  padding-block: 0.8em;
+}
+#links :is(button, a):is(:hover, :focus-visible, [aria-current], .selected, [aria-expanded='true']) {
+  color: #ffcf77;
+}
+#links .returning svg {
+  width: 1.07em;
+  height: 1.07em;
+}
+#more-toggle svg {
+  width: 1em;
+  height: 1em;
+  transition: transform 0.25s;
+}
+#more-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+@media (min-width: 861px) {
+  .explore {
+    position: relative;
+  }
+  #extra-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 1.1em);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.55em;
+    background: #1d1b21;
+    box-shadow:
+      0 12px 35px #27133c23,
+      0 1px 4px #32185d18;
+    border-radius: 1.35em;
+    width: 15em;
+  }
+  #more-toggle[aria-expanded='true'] + #extra-links {
+    display: grid;
+  }
+  #extra-links :is(a, button) {
+    width: 100%;
+    padding-inline: 0.9em;
+    justify-content: space-between;
+  }
+  #extra-links :is(a, button):after {
+    content: '↗';
+    opacity: 0.54;
+  }
+}
+@media (min-width: 861px) and (max-width: 995px) {
+  body header {
+    font-size: 13px;
+    gap: 1em;
+  }
+  #links :is(a, button) {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 860px) {
+  body header {
+    gap: 0.5em;
+    padding: 0.5em 0.6em 0.5em 1.15em;
+    border-radius: 70px;
+  }
+  header .toggle {
+    border-radius: 50%;
+    color: white;
+  }
+  header.open .toggle {
+    background: #ffffff20;
+  }
+  header.open #links {
+    background: #1d1b21;
+    color: #faf8ff;
+    padding: 0.68em;
+    max-height: calc(100dvh - 115px);
+    overflow-y: auto;
+    justify-items: stretch;
+    gap: 0;
+  }
+  #links #more-toggle {
+    display: none;
+  }
+  #links .returning {
+    background: #ffffff12;
+    border-radius: 16px;
+    margin-top: 0.25em;
+  }
+  #links :is(a, button) {
+    padding: 0.72em 0.94em;
+    font-size: 0.98em;
+  }
+}
+@media (max-width: 490px) {
+  header .book {
+    padding: 0.82em 1.05em;
+  }
+  header .brand {
+    width: 34%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #extra-links,
+  header.open #links {
+    animation: showMenu 0.24s ease-out;
+  }
+  @keyframes showMenu {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+
 /* Sky and store */
 .hero {
   position: relative;

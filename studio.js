@@ -109,7 +109,11 @@ function showCustomer() {
   root.style.setProperty('--brand', project.color);
   all('.store-name').forEach((node) => (node.textContent = project.name || 'Your store'));
   one('.share-row').hidden = !(project.name || project.logo);
-  one('.preview span').textContent = project.name || project.logo ? 'Edit store' : 'Add your logo';
+  one('.preview span').textContent = project.logo ? 'Edit logo' : 'Add your logo';
+  one('#rename').setAttribute(
+    'aria-label',
+    project.name ? 'Rename ' + project.name : 'Name your sample store',
+  );
   all('[data-look]').forEach((b) =>
     b.setAttribute('aria-pressed', !custom && b.dataset.look === project.style),
   );
@@ -311,3 +315,39 @@ pages.gallery = () => {
   );
 };
 showCustomer();
+
+// Edit the preview inline. Only a confirmed name is shared with the order planner.
+const rename = one('#rename');
+const naming = one('#naming');
+const shopName = one('#shop-name');
+function editStoreName(open, restoreFocus = true) {
+  rename.setAttribute('aria-expanded', String(open));
+  rename.closest('h2').hidden = open;
+  naming.hidden = !open;
+  if (open) {
+    shopName.value = project.name;
+    shopName.focus();
+    shopName.select();
+  } else if (restoreFocus) {
+    rename.focus({ preventScroll: true });
+  }
+}
+rename.onclick = () => editStoreName(true);
+naming.onsubmit = (e) => {
+  e.preventDefault();
+  project.name = shopName.value.trim();
+  showCustomer();
+  renderPreview();
+  editStoreName(false);
+  one('#update').textContent = project.name
+    ? 'Store preview named ' + project.name
+    : 'Store name cleared';
+};
+naming.querySelector('[type=button]').onclick = () => editStoreName(false);
+naming.onkeydown = (e) => {
+  if (e.key === 'Escape') editStoreName(false);
+};
+document.addEventListener('click', (e) => {
+  if (!naming.hidden && !naming.contains(e.target) && !rename.contains(e.target))
+    editStoreName(false, false);
+});

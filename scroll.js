@@ -6,21 +6,6 @@
   const steps = all('.steps li');
   const clamp = (n) => Math.max(0, Math.min(1, n));
   const range = (v, a, b) => clamp((v - a) / (b - a));
-  const trim = document.createElement('div');
-  trim.className = 'trim';
-  trim.setAttribute('aria-hidden', 'true');
-  const thread =
-    '<svg viewBox="0 0 32 32">' +
-    Array.from(
-      { length: 6 },
-      (_, i) => '<ellipse cx="16" cy="8" rx="3" ry="8" transform="rotate(' + 60 * i + ' 16 16)"/>',
-    ).join('') +
-    '</svg>';
-  const words = ['Hoodies', 'Team tees', 'Caps', 'Totes', 'Yard signs', 'Custom socks'];
-  const line =
-    '<span>' + words.map((s, i) => (i % 2 ? '<em>' + s + '</em>' : s) + thread).join('') + '</span>';
-  trim.innerHTML = '<div class="trim-band"><div class="trim-track">' + line.repeat(5) + '</div></div>';
-  one('main>.numbers').after(trim);
   if (!Element.prototype.animate || !window.ResizeObserver || !window.IntersectionObserver) return;
   let stop = () => {};
   function start() {
@@ -76,14 +61,23 @@
       threads.forEach((fn) => fn(p));
       shop(p, 0, 0.75);
     });
-    const ribbon = track('.trim-track', [
-      { transform: 'translateX(-1%)' },
-      { transform: 'translateX(-13%)' },
-    ]);
-    scene('.trim', (top, h, v) => ribbon((v - top) / (v + h)));
 
+    // Stagger the products in the window as the store lifts into view.
+    const items = all('.hero .shelf .piece').map((piece, i) =>
+      track(piece, [
+        { translate: '0 ' + [11, 17, 13, 18][i] + '%', rotate: [-7, 8, -6, 6][i] + 'deg', scale: 0.84 },
+        { translate: '0 -1%', rotate: '0deg', scale: 1.01, offset: 0.84 },
+        { translate: '0 0', rotate: '0deg', scale: 1 },
+      ]),
+    );
+    scene('.hero .shelf', (top, h, v) => {
+      const depth = v - top;
+      items.forEach((fn, i) =>
+        fn(depth, Math.min(h * 0.11, v * 0.06) * i, Math.min(v * 0.57, h * 0.86) + i * 18),
+      );
+    });
     const proof = track('.proof', [
-      { translate: '100% 106%', rotate: '-26deg', scale: 0.84 },
+      { translate: '85% 62%', rotate: '-11deg', scale: 0.92 },
       { translate: '98% -3%', rotate: '15deg', scale: 1.12, offset: 0.39 },
       { translate: '94% 0%', rotate: '8deg', scale: 1.09, offset: 0.71 },
       { translate: '-3% 0%', rotate: '-4deg', scale: 1, offset: 0.93 },
@@ -101,6 +95,11 @@
       { scale: 0.52, rotate: '-12deg' },
       { scale: 1.08, rotate: '3deg' },
       { scale: 1, rotate: '0deg' },
+    ]);
+
+    const print = track('.handset .blank-item', [
+      { clipPath: 'inset(0 0 0% 0)' },
+      { clipPath: 'inset(0 0 100% 0)' },
     ]);
     const size = track('.sizes b', [
       { scale: 1, color: '#26172f', backgroundColor: '#fffefa' },
@@ -131,6 +130,26 @@
       { scale: 0.94, rotate: '3deg', opacity: 1, offset: 0.78 },
       { scale: 1, rotate: '0deg', opacity: 1 },
     ]);
+
+    // Only expose step navigation when each scene has a reachable scroll position.
+    const titles = steps.map((step) => step.querySelector('h3'));
+    const controls = titles.map((title, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = title.textContent;
+      button.setAttribute('aria-label', 'Show step ' + (i + 1) + ', ' + title.textContent);
+      button.addEventListener('click', () => {
+        const start = wrap.getBoundingClientRect().top + window.scrollY - sticky;
+        window.scrollTo({ top: start + travel * [0, 0.395, 0.99][i], behavior: 'smooth' });
+      });
+      return button;
+    });
+    function enableSteps(active) {
+      titles.forEach((title, i) => {
+        const btn = controls[i];
+        if (active !== btn.isConnected) title.replaceChildren(active ? btn : btn.textContent);
+      });
+    }
     let pinned = false,
       sticky = 0,
       travel = 0;
@@ -140,10 +159,11 @@
           ? (-0.54 * (top - sticky)) / (v - sticky)
           : (sticky - top) / travel
         : -0.54 + (1.58 * (v - top)) / Math.min(v * 0.82, benchHeight + v * 0.22);
-      proof(p, -0.54, 0.18);
+      proof(p, -0.56, 0.18);
       swatches.forEach((fn, i) => fn(p, -0.31 + i * 0.045, -0.2 + i * 0.045));
       phone(p, 0.01, 0.29);
-      garment(p, 0.18, 0.36);
+      garment(p, 0.12, 0.31);
+      print(p, 0.248, 0.36);
       size(p, 0.3, 0.42);
       bag(p, 0.39, 0.54);
       add(p, 0.435, 0.49);
@@ -155,7 +175,10 @@
       steps.forEach((step, i) => {
         const done = clamp(progress - i).toFixed(3);
         if (step.style.getPropertyValue('--done') !== done) step.style.setProperty('--done', done);
-        step.classList.toggle('lit', p > -0.4 && p < 1.12 && i === Math.min(2, Math.floor(progress)));
+        const active = p > -0.4 && p < 1.12 && i === Math.min(2, Math.floor(progress));
+        if (step.classList.contains('lit') === active) return;
+        if (step.classList.toggle('lit', active)) controls[i].setAttribute('aria-current', 'step');
+        else controls[i].removeAttribute('aria-current');
       });
     });
     const slips = all('.slip span').map((el) =>
@@ -181,20 +204,11 @@
       packing(p, 0.08, 0.78);
       stamp(p, 0.7, 0.99);
     });
-    const receipt = track('.fund .receipt', [
-      { transform: 'perspective(1000px) rotateX(-22deg) rotateZ(8deg) translateY(24%) scale(.87)' },
-      {
-        transform: 'perspective(1000px) rotateX(2deg) rotateZ(-1deg) translateY(-1%) scale(1)',
-        offset: 0.87,
-      },
-      { transform: 'none' },
-    ]);
-    scene('.fund .receipt', (top, h, v) => receipt(v - top, 0, Math.min(v * 0.54, h * 0.82)));
-    const bulk = track('.bulk>img', [
+    const bulk = track('.crate>img', [
       { clipPath: 'inset(15% 31% 15% 31% round 36%)', scale: 1.09 },
       { clipPath: 'inset(0% 0% 0% 0% round 0%)', scale: 1 },
     ]);
-    scene('.bulk>img', (top, h, v) => bulk(v - top, 0, Math.min(v * 0.63, h * 0.89)));
+    scene('.crate>img', (top, h, v) => bulk(v - top, 0, Math.min(v * 0.63, h * 0.89)));
     const sign = ['.yard .board', '.yard .stakes'].map((selector) =>
       track(selector, [
         { translate: '0 152%', rotate: '11deg' },
@@ -204,11 +218,26 @@
       ]),
     );
     scene('.yard', (top, h, v) => sign.forEach((fn) => fn(v - top, 0, Math.min(v * 0.72, h * 0.94))));
+
+    const tags = all('.end .hang').map((el, i) => {
+      const direction = i ? -1 : 1;
+      return track(el, [
+        { transform: 'translateY(-94%) rotate(' + direction * 27 + 'deg)' },
+        { transform: 'translateY(0%) rotate(' + direction * -8 + 'deg)', offset: 0.62 },
+        { transform: 'translateY(0%) rotate(' + direction * 3 + 'deg)', offset: 0.82 },
+        { transform: 'translateY(0%) rotate(0deg)' },
+      ]);
+    });
     const curtain = track('.end', [
-      { clipPath: 'inset(0% 26% 0% 26% round 130px)' },
+      { clipPath: 'inset(0% 10% 0% 10% round 70px)' },
       { clipPath: 'inset(0% 0% 0% 0% round 0px)' },
     ]);
-    scene('.end', (top, h, v) => curtain(v - top, 0, Math.min(v * 0.52, h * 0.68)));
+    scene('.end', (top, h, v) => {
+      const p = (v - top) / Math.min(v * 0.76, h * 1.12);
+      curtain(p, 0, 0.55);
+      tags.forEach((fn, i) => fn(p, 0.05 + i * 0.09, 0.68 + i * 0.17));
+    });
+
     const logo = track('.footer-mark img', [
       { translate: '0 109%', rotate: '4deg' },
       { translate: '0 -3%', rotate: '-.3deg', offset: 0.88 },
@@ -298,9 +327,9 @@
     reveal('.process>.center', ':scope > *');
     for (const selector of [
       '.season-copy',
-      '.fund .columns>div:first-child',
-      '.bulk>div',
-      '.signs>div:first-child',
+      '.fund-copy',
+      '.bulk-copy',
+      '.sign-copy',
       '.faq>div:first-child',
       '.end',
     ]) {
@@ -312,6 +341,57 @@
       groups.set(el, [el]);
       show.observe(el);
     }
+
+    // Reveal text line by line while keeping selection and screen reader order intact.
+    const headlines = all('.season-copy h2,.process h2,.fund h2,.signs h2,.bulk h2');
+    for (const title of headlines) {
+      const accent = title.querySelector('em');
+      if (!accent || !title.querySelector('br')) continue;
+      const revealAccent = track(accent, [
+        { translate: '0 .58em', opacity: 0.15, clipPath: 'inset(-20% 0 85% -10%)' },
+        { translate: '0 0', opacity: 1, clipPath: 'inset(-20% -12% -30% -10%)' },
+      ]);
+      const titleSelector = headlines.indexOf(title);
+      title.dataset.motionHeading = String(titleSelector);
+      scene('[data-motion-heading="' + titleSelector + '"]', (top, h, v) =>
+        revealAccent(v - top, h * 0.3, Math.min(h * 1.44, v * 0.42)),
+      );
+    }
+    // Capture the previous material before the store swaps the active print.
+    // The old print peels away to reveal the chosen artwork without hiding the item.
+    const peel = (event) => {
+      const target = event.target.closest('[data-look],[data-pick]');
+      if (!target || !target.closest('.hero') || root.hasAttribute('data-custom')) return;
+      const style = document.documentElement.dataset.design || 'daisy';
+      if ((target.dataset.look || target.dataset.pick) === style) return;
+      all('.shelf .tile').forEach((tile, i) => {
+        if (!tile.offsetWidth) return;
+        tile.querySelector('.old-print')?.remove();
+        const overlay = document.createElement('span');
+        overlay.className = 'old-print';
+        overlay.setAttribute('aria-hidden', 'true');
+        const swatch = tile.querySelector('.piece').cloneNode(false);
+        swatch.classList.replace('piece', 'prior-item');
+        swatch.style.backgroundImage = getComputedStyle(tile.querySelector('.piece')).backgroundImage;
+        overlay.append(swatch);
+        tile.append(overlay);
+        const animation = overlay.animate(
+          [{ clipPath: 'inset(0% 0 0 0)' }, { clipPath: 'inset(100% 0 0 0)' }],
+          {
+            delay: 55 * i,
+            duration: 500,
+            fill: 'both',
+            easing: 'cubic-bezier(.5,0,.15,1)',
+          },
+        );
+        reveals.add(animation);
+        animation.onfinish = animation.oncancel = () => {
+          overlay.remove();
+          reveals.delete(animation);
+        };
+      });
+    };
+    one('.hero').addEventListener('click', peel, true);
     const bench = one('.bench');
     let benchHeight,
       frame = 0,
@@ -322,7 +402,11 @@
       viewport = window.innerHeight;
       benchHeight = bench.offsetHeight;
       sticky = parseFloat(getComputedStyle(stage).top);
-      pinned = stage.offsetHeight + sticky + 16 <= viewport;
+
+      const fits = stage.offsetHeight + sticky + 16 <= viewport;
+      if (fits && !pinned) enableSteps(true);
+      pinned = fits && stage.offsetHeight + sticky + 16 <= viewport;
+      if (!pinned) enableSteps(false);
       wrap.toggleAttribute('data-pin', pinned);
       travel = wrap.offsetHeight - stage.offsetHeight;
       for (const s of scenes) {
@@ -374,6 +458,7 @@
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pageshow', resize);
+      one('.hero').removeEventListener('click', peel, true);
       sizes.disconnect();
       show.disconnect();
       for (const animation of [...animations, ...reveals]) animation.cancel();
@@ -382,6 +467,8 @@
         el.classList.remove('lit');
       });
       root.classList.remove('choreography');
+      for (const title of headlines) delete title.dataset.motionHeading;
+      enableSteps(false);
       wrap.removeAttribute('data-pin');
     };
   }

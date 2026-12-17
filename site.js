@@ -136,6 +136,7 @@ function estimate() {
   one('#dollars').value = usd.format(markup.valueAsNumber);
   markup.setAttribute('aria-valuetext', one('#dollars').value);
   one('#total').value = usd.format(volume.valueAsNumber * markup.valueAsNumber);
+  document.dispatchEvent(new Event('fundchange'));
 }
 volume.addEventListener('input', estimate);
 markup.addEventListener('input', estimate);
@@ -218,3 +219,52 @@ finder.addEventListener('close', () => {
   message.textContent = '';
   query.value = '';
 });
+
+const moreToggle = one('#more-toggle');
+const extraLinks = one('#extra-links');
+function closeMore() {
+  if (moreToggle.getAttribute('aria-expanded') === 'true')
+    moreToggle.setAttribute('aria-expanded', 'false');
+}
+moreToggle.onclick = () =>
+  moreToggle.setAttribute('aria-expanded', String(moreToggle.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', (e) => {
+  if (!moreToggle.contains(e.target)) closeMore();
+});
+document.addEventListener('focusin', (e) => {
+  if (!e.target.closest('.explore')) closeMore();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && moreToggle.getAttribute('aria-expanded') === 'true') {
+    closeMore();
+    moreToggle.focus();
+  }
+});
+matchMedia('(max-width: 860px)').addEventListener('change', closeMore);
+const routeLinks = all('#links a[href^="#"]');
+// Use a narrow band below the navigation, sized in pixels for landscape screens.
+let sectionSpy;
+function watchSections() {
+  sectionSpy?.disconnect();
+  const inset = Math.round(innerHeight * 0.33);
+  sectionSpy = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          for (const link of routeLinks) {
+            if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          }
+        } else
+          routeLinks
+            .find((link) => link.hash === '#' + entry.target.id)
+            ?.removeAttribute('aria-current');
+      }
+      moreToggle.classList.toggle('selected', !!extraLinks.querySelector('[aria-current]'));
+    },
+    { rootMargin: '-' + inset + 'px 0px -' + (innerHeight - inset - 2) + 'px 0px' },
+  );
+  for (const link of routeLinks) sectionSpy.observe(one(link.hash));
+}
+watchSections();
+window.addEventListener('resize', watchSections);

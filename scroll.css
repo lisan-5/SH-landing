@@ -1,43 +1,3 @@
-/* A strip of woven trim at the join between the shop and the print table. */
-.trim {
-  overflow: hidden;
-  padding: clamp(26px, 2.3vw, 52px) 0;
-  margin-block: clamp(10px, 1.5vw, 28px) calc(-0.25 * var(--gap));
-  user-select: none;
-}
-.trim-band {
-  background: #39204e;
-  color: #fff6de;
-  rotate: -1.65deg;
-  margin-inline: -3%;
-  padding: 5px 0;
-}
-.trim-track,
-.trim-track span {
-  display: flex;
-  align-items: center;
-  width: max-content;
-}
-.trim-track {
-  border-block: 1px dashed #f4d8f284;
-  font: 680 clamp(23px, 2.7vw, 54px) / 1.2 var(--display);
-  letter-spacing: -0.045em;
-  padding: 0.38em 0 0.44em;
-}
-.trim-track span {
-  gap: 0.94em;
-  padding-right: 0.94em;
-}
-.trim-track em {
-  font-family: Fraunces, Georgia, serif;
-  font-weight: 500;
-  color: #e6cdff;
-}
-.trim-track svg {
-  width: 0.85em;
-  height: 0.85em;
-  fill: #ffbe41;
-}
 .sequence {
   margin-top: calc(var(--gap) * 0.48);
 }
@@ -289,7 +249,361 @@
   .stage {
     position: static !important;
   }
-  .trim {
+}
+/* The store, proof and packing slip use the same artwork throughout. */
+main > .numbers {
+  padding-block: clamp(48px, 5.4vw, 100px);
+  align-items: center;
+}
+main > .numbers b {
+  font-size: clamp(36px, 3.6vw, 75px);
+  line-height: 1.24;
+  letter-spacing: -0.06em;
+  margin-bottom: 0.12em;
+  font-weight: 590;
+}
+main > .numbers > div {
+  letter-spacing: -0.016em;
+}
+main > .numbers > div:nth-child(2) b {
+  color: var(--violet);
+}
+main > .numbers a {
+  align-self: center;
+}
+@media (max-width: 860px) {
+  main > .numbers b {
+    font-size: 3.7vw;
+  }
+}
+@media (max-width: 670px) {
+  main > .numbers {
+    padding-block: 36px;
+    gap: 24px 14px;
+  }
+  main > .numbers b {
+    font-size: clamp(25px, 7.3vw, 36px);
+  }
+}
+.hero .store {
+  box-shadow:
+    0 42px 70px -42px #38214942,
+    0 8px 20px -8px #2412330d,
+    0 2px 3px #27193c08;
+}
+.hero .shelf .piece {
+  transform-origin: 50% 60%;
+}
+.hero .store-head h2 {
+  font-family: var(--display);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+.hero .store .name {
+  font-weight: 570;
+  letter-spacing: -0.026em;
+}
+.stage .proof {
+  box-shadow:
+    0 0.25cqw 0.4cqw #4629081a,
+    0.8cqw 1.4cqw 2.25cqw #45240945;
+}
+.stage .parcel {
+  background: linear-gradient(116deg, #daaf7a, #c79865);
+  box-shadow:
+    0 0.24cqw 0.12cqw #af7f4b,
+    0.1cqw 1.2cqw 0.1cqw #966336,
+    0.4cqw 1.5cqw 0.8cqw #27150a4d,
+    1.6cqw 2.3cqw 3cqw #60422350;
+}
+.stage .parcel .ticket,
+.stage .bench:hover .parcel .ticket {
+  background: #fffefa;
+  box-shadow: 0.15cqw 0.18cqw 0.3cqw #4b290d40;
+  border-radius: 0.3cqw;
+  padding: 5.5% 6%;
+  left: 15%;
+  top: 12%;
+  width: 70%;
+}
+.stage .ticket img {
+  width: 72%;
+  margin-bottom: 0.6em;
+}
+.stage .ticket b {
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.stage .barcode {
+  margin-top: 0.6em;
+}
+.stage .bench {
+  isolation: isolate;
+}
+.stage .bench .handset {
+  box-shadow:
+    0 0 0 0.14cqw #645760,
+    0.14cqw 0.38cqw 0.2cqw #291a12a6,
+    0.65cqw 1.4cqw 2cqw #522c1461;
+}
+.bench .blank-item {
+  display: none;
+}
+.steps h3 button {
+  text-align: left;
+  letter-spacing: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+.steps h3 button:after {
+  content: '';
+  display: inline-block;
+  width: 0.36em;
+  height: 0.44em;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background: var(--violet);
+  margin-left: 0.45em;
+  vertical-align: 0.09em;
+  opacity: 0.55;
+  transition:
+    transform 0.22s,
+    opacity 0.22s;
+}
+.steps h3 button:is(:hover, :focus-visible):after,
+.steps .lit button:after {
+  opacity: 1;
+  transform: translateX(0.1em);
+}
+.steps h3 button:is(:hover, :focus-visible) {
+  color: var(--violet);
+}
+.steps h3 button:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3.2em;
+}
+@media (max-width: 670px) {
+  .steps h3 button:before {
+    height: 1.8em;
+  }
+  .stage .steps h3 {
+    font-size: clamp(17px, 5.25vw, 22px);
+  }
+}
+@media (max-height: 800px) and (min-width: 861px) {
+  .steps h3 button:before {
+    height: 2.1em;
+  }
+}
+/* The closing panel brings back the two sides of a printed garment tag. */
+.end {
+  isolation: isolate;
+  overflow: hidden;
+}
+.hang {
+  --card: clamp(124px, 12.8vw, 248px);
+  position: absolute;
+  top: 0;
+  left: 6.2%;
+  width: var(--card);
+  height: 100%;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 2px 1px #411a211a) drop-shadow(8px 20px 15px #34163533);
+  z-index: -1;
+}
+.hang.back {
+  left: auto;
+  right: 6%;
+  top: -6%;
+  color: #fff;
+}
+.cord {
+  height: 19%;
+  width: 3px;
+  background: linear-gradient(90deg, #957c55, #fff5c9 48%, #987347);
+  position: relative;
+  z-index: 1;
+  box-shadow: 1px 0 #69492a45;
+}
+.card-stock {
+  width: 100%;
+  aspect-ratio: 0.702;
+  position: relative;
+  clip-path: polygon(0 14%, 20% 0, 80% 0, 100% 14%, 100% 100%, 0 100%);
+  background: #fffcf5;
+  border-radius: 4px;
+  margin-top: -16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 20%;
+  gap: 7%;
+}
+.card-stock:before {
+  content: '';
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #49311f;
+  box-shadow:
+    0 0 0 1.2px #b67c38,
+    0 0 0 3px #f8df98,
+    0 0 0 4px #b48045,
+    0 2px 4px 4px #51140825;
+}
+.hang .sample {
+  width: 78%;
+}
+.hang.back .card-stock {
+  background: linear-gradient(135deg, #512186, #34154f);
+  padding-top: 25%;
+}
+.hang.back img {
+  width: 80%;
+}
+.hang.back .barcode {
+  width: 68%;
+  height: 12%;
+  filter: brightness(0) invert();
+  margin: 5% 0 0;
+  opacity: 0.75;
+}
+.hang.back .card-stock:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  border-bottom: 1px dashed #fff6;
+}
+.hang.front {
+  rotate: 10deg;
+}
+.hang.back {
+  rotate: -12deg;
+}
+
+@media (max-width: 1080px) {
+  .hang {
+    --card: 11.8vw;
+    left: 5.2%;
+  }
+  .hang.back {
+    right: 5.2%;
+  }
+}
+@media (max-width: 860px) {
+  .hang {
     display: none;
   }
+  .end.center {
+    padding-top: 151px;
+  }
+  .end.center h2 {
+    max-width: 90%;
+    margin-inline: auto;
+  }
+  .end .front {
+    --card: 74px;
+    display: flex;
+    height: 160px;
+    left: calc(50% - 37px);
+    rotate: -6deg;
+  }
+  .end .front .cord {
+    height: 26px;
+    width: 2px;
+  }
+  .end .front .card-stock:before {
+    box-shadow:
+      0 0 0 1px #b67c38,
+      0 0 0 2px #f8df98;
+  }
+}
+@media (max-width: 670px) {
+  .end.center h2 {
+    font-size: clamp(31px, 8.6vw, 44px);
+    line-height: 1.06;
+  }
+  .end.center h2 em {
+    display: block;
+  }
+  .end.center {
+    padding-bottom: 58px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choreography .handset .piece {
+    position: relative;
+  }
+  .choreography:is([data-design='daisy'], [data-custom], :not([data-design])) .handset .blank-item {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: url(assets/plain.webp) 0 0/200% 200% no-repeat;
+  }
+  .choreography .hero .flight .patch {
+    animation:
+      landing 0.88s 0.15s cubic-bezier(0.2, 0.8, 0.26, 1) backwards,
+      drift 4s 1s ease-in-out 1;
+  }
+  .choreography .hero .flight.sneaker .patch {
+    animation-delay: 0.23s, 1.18s;
+  }
+  @keyframes drift {
+    45% {
+      translate: 0 -10px;
+    }
+    78% {
+      translate: 0 3px;
+    }
+  }
+  .choreography .end:focus-within {
+    clip-path: none !important;
+  }
+  .choreography .store .tile {
+    position: relative;
+  }
+  .choreography .tile .old-print {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    background: inherit;
+    isolation: isolate;
+  }
+  .choreography .shelf .old-print .prior-item {
+    display: block;
+    width: 84%;
+    aspect-ratio: 1;
+    background-size: 200% 200%;
+    background-repeat: no-repeat;
+    mix-blend-mode: multiply;
+    transition: none;
+    transform: none;
+  }
+}
+
+.choreography .receipt:focus-within #total {
+  clip-path: none !important;
+  translate: none !important;
+}
+@media (min-width: 671px) {
+  .shelf:has([hidden]) .old-print .prior-item {
+    width: 41%;
+  }
+}
+.choreography [data-motion-heading] em {
+  display: inline-block;
 }

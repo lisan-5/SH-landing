@@ -798,21 +798,26 @@
 .fields select {
   min-width: 0;
 }
-/* Headings pair DM Sans with a softer cut of Fraunces. */
+/* Upright Manrope with the original italic lettering. */
 h1,
 h2,
-h3,
-blockquote {
+h3 {
+  font-family: Manrope, Inter, sans-serif;
   font-variation-settings: normal;
 }
 h1,
 h2 {
-  letter-spacing: -0.061em;
+  letter-spacing: -0.055em;
   font-weight: 680;
 }
 h1 {
-  font-size: clamp(63px, 6.24vw, 122px);
-  line-height: 1.005;
+  font-size: clamp(58px, 5.97vw, 119px);
+  line-height: 1.04;
+  font-weight: 700;
+}
+h3 {
+  font-weight: 710;
+  letter-spacing: -0.04em;
 }
 h1 em,
 h2 em {
@@ -829,10 +834,6 @@ h2 em {
 }
 h2 em {
   font-weight: 540;
-}
-h3 {
-  font-weight: 680;
-  letter-spacing: -0.045em;
 }
 .pitch p {
   margin: 1.17em auto 1.42em;
@@ -1134,18 +1135,6 @@ h3 {
   }
 }
 
-nav button:hover {
-  color: #ffc55f;
-}
-@media (min-width: 861px) {
-  header:not(.small) .returning,
-  header.small nav [data-view='guide'] {
-    display: none;
-  }
-  nav .returning {
-    min-width: 7.6em;
-  }
-}
 @media (min-width: 861px) and (max-width: 970px) {
   header {
     gap: 18px;
@@ -1154,5 +1143,93 @@ nav button:hover {
   }
   nav {
     gap: 16px;
+  }
+}
+
+/* An editable name on the sample storefront. */
+#rename {
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+  min-width: 0;
+  min-height: 40px;
+  letter-spacing: inherit;
+  text-align: left;
+}
+#rename svg {
+  width: 0.84em;
+  height: 0.84em;
+  flex: none;
+  color: #725e86;
+  stroke-width: 1.85;
+}
+#rename:hover,
+#rename:hover svg {
+  color: var(--violet);
+}
+#naming {
+  display: flex;
+  align-items: center;
+  width: 31%;
+  box-shadow: 0 0 0 1px #725e8666;
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+}
+#naming:focus-within {
+  box-shadow: 0 0 0 2px var(--violet);
+}
+#naming input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  font: 500 16px Inter;
+  color: var(--ink);
+  padding: 0 5px;
+  border: 0;
+  outline: none;
+}
+#naming button {
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  background: #f3eff8;
+  color: var(--violet);
+}
+#naming [type='submit'] {
+  background: var(--violet);
+  color: #fff;
+}
+#naming button svg {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 1000px) and (min-width: 671px) {
+  .hero .store-head h2,
+  #naming {
+    max-width: 28%;
+  }
+  #naming button {
+    width: 28px;
+  }
+}
+@media (max-width: 670px) {
+  #naming {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .store-head:has(#naming:not([hidden])) .preview {
+    display: none;
+  }
+  .hero .store-head h2 {
+    max-width: 44vw;
+    min-width: 0;
+  }
+  #rename {
+    gap: 0.32em;
+    font-size: 0.94em;
   }
 }

@@ -402,7 +402,7 @@ dialog h2 {
   .receipt {
     padding: 9%;
   }
-  .bulk img {
+  .crate > img {
     aspect-ratio: 1.16;
     object-fit: cover;
   }

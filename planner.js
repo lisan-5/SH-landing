@@ -38,13 +38,13 @@ const friendly = (iso) =>
   });
 pages.guide = () => {
   panel(
-    'How will people order?',
+    'Who’s placing the order?',
     'Ordering options',
     `<div class="guide-cards">
-  <button data-method="individual"><span class="piece hoodie"></span><b>Flash sale</b><small>For new stores. Collect individual orders for 2–3 weeks, then receive one sorted shipment. Plan for 36 prints per logo.</small></button>
-  <button data-method="repeat"><span class="piece cap"></span><b>On demand</b><small>After the flash sale, shoppers can order year-round. No minimum. Each order ships separately at a higher item price.</small></button>
+  <button data-method="individual"><span class="piece hoodie"></span><b>Flash sale</b><small>Everyone pays online. You receive one sorted shipment after 2–3 weeks of ordering. Plan for 36 prints per logo.</small></button>
+  <button data-method="repeat"><span class="piece cap"></span><b>On demand</b><small>Shoppers reorder from your existing store. Each order ships directly to them, with no minimum.</small></button>
   <button data-method="single"><span class="piece tote"></span><b>Bulk order</b><small>One buyer, one delivery. Get a quote for known quantities and sizes. Minimums depend on the item.</small></button>
-  </div><div class="line-actions">${go('plan', 'Help me choose')}${go('catalog', 'Browse products', 'text-link')}</div>`,
+  </div><div class="line-actions">${go('plan', 'Check my quantities')}${go('catalog', 'Browse products', 'text-link')}</div>`,
   );
   all('[data-method]').forEach(
     (b) =>
@@ -85,6 +85,7 @@ pages.catalog = () => {
 };
 pages.bulk = () => {
   project.method = 'single';
+  project.raise = false;
   pages.plan();
 };
 pages.plan = () => {
@@ -101,12 +102,15 @@ pages.plan = () => {
       <label>Ordering preference<select name="method">${opts(methods, project.method)}</select></label>
       <label>Needed by (optional)<input type="date" name="deadline" min="${localDay()}" value="${project.date}"></label>
       </div>
-      <label class="check"><input type="checkbox" name="raise" ${project.raise ? 'checked' : ''}> We want to raise funds with each sale</label>
+      <label class="check"><input type="checkbox" name="raise" ${project.raise ? 'checked' : ''}> Add ${usd.format(+markup.value)} per item for fundraising</label>
       <div class="line-actions"><button class="btn">See my recommendation ${arrow}</button><button type="button" class="under" id="show-design">Edit store preview</button></div>
     </form>`,
   );
   const f = one('#plan-form');
   function updatePlanTitle() {
+    const bulk = f.elements.method.value === 'single';
+    f.elements.raise.disabled = bulk;
+    f.elements.raise.closest('label').hidden = bulk;
     one('#view-title').textContent =
       f.elements.method.value === 'single'
         ? 'Plan a bulk order.'
@@ -193,8 +197,21 @@ function brief() {
     p.name || p.group,
     p.group + ' • ' + p.amount + ' × ' + rangeNames[p.kind],
     methods[p.method],
+    ...(p.kind === 'signs' && p.method === 'individual'
+      ? [
+          one('[data-personal=yes]').getAttribute('aria-pressed') === 'true'
+            ? 'Personalized yard signs ($25 each)'
+            : 'Class yard signs ($20 each)',
+        ]
+      : []),
     p.date ? 'Needed by ' + friendly(p.date) : 'Flexible date',
-    p.raise ? 'Fundraising requested' : 'No fundraising requested',
+    p.raise && p.method !== 'single'
+      ? 'Fundraising requested at ' +
+        usd.format(+markup.value) +
+        ' per item. Estimated proceeds ' +
+        usd.format(p.amount * markup.value) +
+        '.'
+      : 'No fundraising requested',
     p.style === 'custom' ? 'Custom logo to supply' : collection[p.style][0] + ' sample',
     'Preferred accent ' + p.color,
     r.heading,
@@ -294,11 +311,8 @@ const feedback = [
     'Brittany',
   ],
   ['Easy to work with and got soft and well designed sweatshirts!', 'Sara'],
-  [
-    'So pleased with the yard sign we ordered from Spirit Hero. My son was so excited when he saw it in our yard.',
-    'Krista',
-  ],
-  ['Great products and customer service. We’ve ordered a few times for my son’s school.', 'Alicia'],
+  ['The sign is of high quality. Would definitely use Spirit Hero services again. Thanks.', 'Jack B.'],
+  ['Great products and customer service. We’ve ordered a few times for my son’s school.', 'Brooke'],
 ];
 all('.reviews button').forEach(
   (btn, i) =>
@@ -338,6 +352,7 @@ function targets() {
   one('#target').textContent = valid
     ? `Sell ${Math.ceil(n / markup.value).toLocaleString('en-US')} items to reach ${usd.format(n)}.`
     : 'Enter a whole dollar amount from $1 to $1,000,000.';
+  document.dispatchEvent(new Event('fundchange'));
 }
 one('#comparison').onclick = (e) => {
   const b = e.target.closest('[data-rate]');

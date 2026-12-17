@@ -134,7 +134,7 @@
 }
 @media (max-width: 670px) {
   .pitch h1 {
-    font-size: 9.64vw;
+    font-size: 9.2vw;
   }
   .pitch p {
     max-width: 69%;
@@ -430,12 +430,7 @@
     min-height: 0;
   }
 }
-/* A receipt, a review stage and a stitched hem */
-.fund {
-  background:
-    radial-gradient(ellipse 68% 85% at 82% 80%, #d6bbff, transparent),
-    linear-gradient(122deg, #f6f0fd, #eadffa);
-}
+
 .receipt {
   filter: drop-shadow(0.6rem 1.35rem 1.1rem #42256320);
 }
@@ -653,10 +648,7 @@ footer .legal {
   .pitch .rating {
     animation-delay: 0.23s;
   }
-  .pitch h1 path {
-    stroke-dasharray: 1;
-    animation: underline 0.7s 0.36s ease-out backwards;
-  }
+
   .embroidery path {
     animation: thread 2.2s 0.25s ease-out backwards;
   }
@@ -787,4 +779,9 @@ footer .legal {
     }
   }
 }
-@media (max-width: 365px) { footer.wrap { grid-template-columns: 1.12fr 1fr; column-gap: 12px; } }
+@media (max-width: 365px) {
+  footer.wrap {
+    grid-template-columns: 1.12fr 1fr;
+    column-gap: 12px;
+  }
+}

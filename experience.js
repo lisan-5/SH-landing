@@ -8,11 +8,11 @@ pages.create = () => {
    <div class="opening">
    <div class="studio-art">${miniStore()}</div>
    <div class="opening-copy">
-     <p>Tell us about your group. Our team designs the gear and builds the store. You approve the artwork before we open it.</p>
+     <p>Book a call or send us your group name by email. We’ll put together designs for you to approve before your store opens.</p>
      <label for="group-name">Group name (optional)</label>
      <input type="text" id="group-name" maxlength="48" placeholder="Your team, school or business" autocomplete="organization" />
-     <button class="btn" data-view="setup">Schedule a setup call ${arrow}</button>
-     <a class="text-link" id="start-email">Request setup by email ↗</a>
+     <button class="btn" data-view="setup">Book a setup call ${arrow}</button>
+     <a class="text-link" id="start-email">Start by email ↗</a>
      <small>Opens a draft in your email app. You can attach your logo there.</small>
    </div>
    </div>
@@ -30,7 +30,7 @@ pages.create = () => {
       'I’d like to set up a free online merch store' +
         (project.name ? ' for ' + project.name : '') +
         '.',
-      'Could we discuss artwork, products and a launch date?',
+      'I’d like to start with a flash sale and keep the same store open for on-demand orders afterward. Could we discuss artwork, products and a launch date?',
       '',
       'Thank you!',
     ].join('\n');
@@ -73,32 +73,10 @@ function animateOnce(selector, frames) {
     }),
   );
 }
-for (const button of all('[data-phase]')) {
-  button.onclick = () => {
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    const phase = button.dataset.phase;
-    const ongoing = phase === 'ongoing';
-    all('[data-phase]').forEach((b) => b.setAttribute('aria-pressed', b === button));
-    one('#sale').hidden = ongoing;
-    one('#ongoing').hidden = !ongoing;
-    one('.dispatch').dataset.state = phase;
-    one('.carrier').textContent = ongoing ? 'Ship to home' : 'Group pickup';
-    one('.stamp').innerHTML = ongoing ? 'Made to<br/>order' : 'Sorted<br/>&amp; bagged';
-    animateOnce('.packing', [
-      { translate: '0 18%', rotate: '-13deg', opacity: 0.1 },
-      { translate: '0', rotate: '0deg', opacity: 1 },
-    ]);
-    animateOnce('.stamp', [
-      { scale: 1.75, opacity: 0 },
-      { scale: 0.94, opacity: 1, offset: 0.7 },
-      { scale: 1 },
-    ]);
-    animateOnce('#' + phase, [
-      { translate: '0 8px', opacity: 0.4 },
-      { translate: '0', opacity: 1 },
-    ]);
-  };
-}
+pages.repeat = () => {
+  project.method = 'repeat';
+  pages.plan();
+};
 for (const b of all('.reviews button'))
   b.addEventListener('click', () =>
     animateOnce('blockquote,figcaption', [
