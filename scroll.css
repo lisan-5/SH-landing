@@ -1,0 +1,295 @@
+/* A strip of woven trim at the join between the shop and the print table. */
+.trim {
+  overflow: hidden;
+  padding: clamp(26px, 2.3vw, 52px) 0;
+  margin-block: clamp(10px, 1.5vw, 28px) calc(-0.25 * var(--gap));
+  user-select: none;
+}
+.trim-band {
+  background: #39204e;
+  color: #fff6de;
+  rotate: -1.65deg;
+  margin-inline: -3%;
+  padding: 5px 0;
+}
+.trim-track,
+.trim-track span {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+.trim-track {
+  border-block: 1px dashed #f4d8f284;
+  font: 680 clamp(23px, 2.7vw, 54px) / 1.2 var(--display);
+  letter-spacing: -0.045em;
+  padding: 0.38em 0 0.44em;
+}
+.trim-track span {
+  gap: 0.94em;
+  padding-right: 0.94em;
+}
+.trim-track em {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 500;
+  color: #e6cdff;
+}
+.trim-track svg {
+  width: 0.85em;
+  height: 0.85em;
+  fill: #ffbe41;
+}
+.sequence {
+  margin-top: calc(var(--gap) * 0.48);
+}
+.stage {
+  display: flow-root;
+}
+.stage .bench {
+  margin: 0 auto;
+}
+.bag {
+  display: grid;
+  overflow: hidden;
+}
+.bag span {
+  grid-area: 1/1;
+}
+.bag span + span {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choreography
+    :is(
+      .stage .bench > *,
+      .stage .parcel .ticket,
+      .dispatch,
+      .receipt,
+      .board,
+      .bulk > img,
+      .end,
+      .footer-mark img
+    ) {
+    animation: none;
+  }
+  .choreography .sequence[data-pin]::after {
+    content: '';
+    display: block;
+    height: clamp(420px, 78svh, 920px);
+  }
+  .choreography .sequence .stage {
+    top: max(92px, 11svh);
+  }
+  .sequence[data-pin] .stage {
+    position: sticky;
+  }
+  .choreography .stage .steps {
+    margin: clamp(25px, 2.7vw, 46px) 0 0;
+  }
+  .choreography .steps li {
+    position: relative;
+    padding-top: 1.05em;
+  }
+  .choreography .steps li:before,
+  .choreography .steps li:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 6px;
+    background: #e8e2ea;
+  }
+  .choreography .steps li:after {
+    background: var(--violet);
+    transform: scaleX(var(--done, 1));
+    transform-origin: left;
+  }
+  .choreography .steps h3 {
+    transition: color 0.3s;
+  }
+  .choreography .steps li.lit h3 {
+    color: var(--violet);
+  }
+  .choreography .sizes b {
+    display: inline-block;
+  }
+  .choreography .parcel .tape {
+    transform-origin: 0 50%;
+  }
+  .choreography .handset {
+    z-index: 2;
+  }
+  .choreography .parcel {
+    z-index: 1;
+  }
+  .choreography .bench:hover .parcel {
+    transform: rotate(6deg) translateY(-4%);
+  }
+
+  .choreography .bench .proof:hover {
+    transform: rotate(-3deg) scale(1.06);
+  }
+  .choreography .bench .handset:hover {
+    transform: rotate(1deg) scale(1.035);
+  }
+  .choreography .bench .parcel:hover {
+    transform: rotate(4deg) scale(1.055);
+  }
+  .choreography .receipt:focus-within {
+    transform: none !important;
+  }
+  .choreography .yard:focus-within :is(.board, .stakes) {
+    translate: none !important;
+    rotate: none !important;
+  }
+  .choreography .season .stamp {
+    transition: rotate 0.45s cubic-bezier(0.18, 0.83, 0.32, 1.42);
+  }
+  .choreography .dispatch:hover .stamp {
+    rotate: -8deg;
+  }
+  .dispatch[data-state='sale']:hover .slip span:first-child {
+    transform: translate(20%, 3%) rotate(27deg);
+  }
+  .dispatch[data-state='sale']:hover .slip span:nth-child(2) {
+    transform: translate(12%, 1%) rotate(17deg);
+  }
+  .faq summary:hover {
+    color: var(--violet);
+    transform: translateX(4px);
+  }
+  details[open] > p {
+    animation: answer-in 0.35s ease-out both;
+  }
+  @keyframes answer-in {
+    from {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+  .rating:hover .gold svg {
+    animation: twinkle 0.48s ease-in-out;
+  }
+  .rating:hover .gold svg:nth-child(2) {
+    animation-delay: 55ms;
+  }
+  .rating:hover .gold svg:nth-child(3) {
+    animation-delay: 110ms;
+  }
+  .rating:hover .gold svg:nth-child(4) {
+    animation-delay: 165ms;
+  }
+  .rating:hover .gold svg:nth-child(5) {
+    animation-delay: 220ms;
+  }
+  @keyframes twinkle {
+    45% {
+      translate: 0 -4px;
+      rotate: 16deg;
+      scale: 1.18;
+    }
+  }
+  .end .btn:hover {
+    transform: translateY(-4px);
+  }
+  footer div:not(.legal) :is(a, button):hover {
+    transform: translateX(4px);
+    color: #ffcb65;
+  }
+  @media (min-width: 861px) and (max-height: 800px) {
+    .choreography .stage .steps {
+      margin-top: 22px;
+      gap: 3%;
+    }
+    .choreography .stage .steps h3 {
+      font-size: 1.33em;
+    }
+    .choreography .stage .steps h3:before {
+      display: inline-block;
+      margin: 0 0.6em 0 0;
+      font-size: 0.67em;
+      vertical-align: 0.18em;
+    }
+    .choreography .stage .steps p {
+      margin-top: 0.48em;
+    }
+    .choreography .stage .steps li {
+      padding-top: 0.8em;
+    }
+    .choreography .stage {
+      width: min(100%, max(70vw, calc(252svh - 674px)));
+      margin-inline: auto;
+    }
+  }
+  .choreography .numbers .reel {
+    display: inline-block;
+    overflow: clip;
+    vertical-align: bottom;
+  }
+  .choreography .reel > span {
+    display: inline-block;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .faq details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.32s ease,
+        content-visibility 0.32s allow-discrete;
+    }
+    .faq details[open]::details-content {
+      block-size: auto;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.pitch, .end, .process) .btn:not(.light) {
+      position: relative;
+      overflow: hidden;
+    }
+    :is(.pitch, .end, .process) .btn:not(.light)::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 -54%;
+      width: 40%;
+      transform: skew(-25deg);
+      background: linear-gradient(90deg, transparent, #ffffff40, transparent);
+      pointer-events: none;
+    }
+    :is(.pitch, .end, .process) .btn:not(.light):hover::after {
+      transition: transform 0.68s;
+      transform: translateX(410%) skew(-25deg);
+    }
+    .hero .store h2 .patch {
+      transition: transform 0.55s cubic-bezier(0.18, 0.76, 0.3, 1.46);
+    }
+    .hero .store:hover h2 .patch {
+      transform: rotate(27deg);
+    }
+  }
+  @media (max-width: 670px) {
+    .choreography .steps li {
+      padding-top: 0;
+    }
+    .choreography .steps li:before,
+    .choreography .steps li:after {
+      width: 24px;
+      top: 2em;
+    }
+    .choreography .stage .steps {
+      gap: 18px;
+    }
+  }
+}
+@media print {
+  .sequence[data-pin]::after {
+    display: none;
+  }
+  .stage {
+    position: static !important;
+  }
+  .trim {
+    display: none;
+  }
+}

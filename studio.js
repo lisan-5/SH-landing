@@ -32,6 +32,7 @@ function navigate(view) {
 document.addEventListener('click', (e) => {
   const trigger = e.target.closest('[data-view]');
   if (trigger) {
+    if (trigger.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
     e.preventDefault();
     if (trigger.dataset.view === 'plan') {
       if (trigger.closest('#detail')) {
@@ -209,8 +210,8 @@ pages.studio = () => {
   <div class="studio-restore"><button class="under" data-customize>Use my logo</button><button class="under" id="remove-art">Remove file</button></div>
   <label class="brand-field">Store accent <input id="tint" type="color"></label>
   <button class="text-link" data-view="gallery">Browse sample designs ${arrow}</button>
-  <button class="btn" data-view="plan">Start my store ${arrow}</button>
-  <button data-save class="under">Download preview</button>
+  <button class="btn" data-view="plan">Plan my order ${arrow}</button>
+  <button class="under" data-view="create">Create a free store</button><button data-save class="under">Download preview</button>
   </div></div><p class="note">This is a visual sample. Our team confirms items, colors and print placement with you before production.</p>`,
   );
   const org = one('#org');
