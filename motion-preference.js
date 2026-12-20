@@ -1,8 +1,6 @@
-// Local review can opt into the full experience without changing system settings.
+// An explicit preview link enables motion for this tab until ?motion=off.
 const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 function readMotionChoice() {
-  if (!localPreview) return false;
   const choice = new URLSearchParams(location.search).get('motion');
   try {
     if (choice === 'off') sessionStorage.removeItem('spirit-motion');
@@ -18,7 +16,13 @@ const reducedMotion = previewMotion ? matchMedia('not all') : systemMotion;
 if (previewMotion) {
   for (const sheet of document.styleSheets) {
     if (sheet.href && new URL(sheet.href).origin !== location.origin) continue;
-    for (const rule of sheet.cssRules) {
+    let rules;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      continue;
+    }
+    for (const rule of rules) {
       if (!(rule instanceof CSSMediaRule)) continue;
       if (rule.conditionText === '(prefers-reduced-motion: no-preference)') rule.media.mediaText = 'all';
       if (rule.conditionText === '(prefers-reduced-motion: reduce)') rule.media.mediaText = 'not all';

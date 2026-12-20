@@ -6,7 +6,7 @@ const header = one('header');
 const menu = one('.toggle');
 const finder = one('#finder');
 const detail = one('#detail');
-if (localPreview && (systemMotion.matches || previewMotion)) {
+if (systemMotion.matches || previewMotion) {
   const link = document.createElement('a');
   link.href = previewMotion ? '?motion=off' : '?motion=on';
   link.textContent = previewMotion ? 'Use system motion settings' : 'Preview animations';
