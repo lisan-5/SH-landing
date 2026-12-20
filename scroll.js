@@ -65,22 +65,6 @@
         fn(depth, Math.min(h * 0.11, v * 0.06) * i, Math.min(v * 0.57, h * 0.86) + i * 18),
       );
     });
-    const portrait = track('.origin img', [
-      { rotate: '-12deg', scale: 0.76, translate: '0 10%' },
-      { rotate: '2deg', scale: 1.035, translate: '0 0', offset: 0.78 },
-      { rotate: '0deg', scale: 1, translate: '0 0' },
-    ]);
-    const copy = all('.origin > div > *').map((el) =>
-      track(el, [
-        { opacity: 0, translate: '0 26px' },
-        { opacity: 1, translate: '0 0' },
-      ]),
-    );
-    scene('.origin', (top, h, v) => {
-      const p = (v - top) / Math.min(h, v * 0.65);
-      portrait(p, 0, 0.82);
-      copy.forEach((draw, i) => draw(p, 0.05 + i * 0.08, 0.53 + i * 0.08));
-    });
     const proof = track('.proof', [
       { translate: '85% 62%', rotate: '-11deg', scale: 0.92 },
       { translate: '98% -3%', rotate: '15deg', scale: 1.12, offset: 0.39 },
