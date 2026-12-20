@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-design="daisy">
+<html lang="en" data-design="letterpress">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,10 +9,11 @@
       name="description"
       content="Start a free custom merch store for your school, team, business or event. Spirit Hero handles artwork, online orders, printing and shipping."
     />
-    <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/sky.webp" as="image" />
+
+    <link rel="preload" href="assets/campaign.webp" media="(min-width: 671px)" as="image" />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="layout.css" />
+    <script src="motion-preference.js" defer></script>
     <script src="site.js" defer></script>
     <link rel="stylesheet" href="journey.css" />
     <script defer src="assets/sheets.js"></script>
@@ -24,22 +25,22 @@
     <script defer src="scroll.js"></script>
     <link rel="stylesheet" href="collection.css" />
     <script defer src="collection.js"></script>
+    <link rel="stylesheet" href="extensions.css" />
+    <script defer src="extensions.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Spirit Hero",
+        "telephone": "+18002399948",
+        "email": "support@spirithero.com",
+        "url": "https://spirithero.com/"
+      }
+    </script>
   </head>
   <body id="top">
     <svg width="0" height="0" class="symbols" aria-hidden="true">
       <defs>
-        <clipPath id="bloom-edge" clipPathUnits="objectBoundingBox">
-          <path
-            transform="scale(.00390625)"
-            d="M120 11 L138 11 L137 13 L147 18 L150 17 L150 21 L160 29 L157 29 L161 36 L160 40 L164 37 L162 42 L165 38 L177 34 L183 37 L186 35 L190 38 L196 38 L200 44 L202 41 L205 48 L210 49 L212 60 L217 61 L217 63 L214 63 L217 66 L214 65 L215 67 L213 68 L218 69 L218 62 L221 65 L219 90 L211 91 L211 88 L214 89 L212 86 L216 86 L217 82 L215 81 L218 80 L215 79 L218 78 L219 70 L216 71 L214 69 L215 71 L213 72 L216 73 L214 73 L213 82 L208 87 L209 89 L205 91 L206 93 L203 94 L211 93 L219 97 L223 96 L221 99 L227 99 L224 101 L230 103 L231 109 L234 109 L231 111 L233 118 L237 118 L234 120 L238 121 L238 112 L241 121 L238 147 L234 154 L219 166 L221 188 L218 200 L209 213 L198 220 L192 222 L166 221 L151 238 L139 243 L127 244 L109 240 L89 220 L75 223 L64 222 L48 214 L38 201 L33 187 L33 174 L36 172 L35 177 L40 176 L38 174 L40 173 L38 172 L39 167 L44 161 L38 162 L37 166 L35 166 L20 153 L13 138 L13 118 L16 120 L14 123 L17 125 L20 109 L27 103 L26 100 L30 100 L28 98 L34 98 L40 93 L50 94 L48 91 L36 91 L33 81 L34 68 L34 79 L37 85 L43 91 L46 90 L44 85 L41 85 L42 82 L40 82 L41 79 L38 74 L40 74 L40 61 L43 58 L40 58 L45 55 L44 51 L46 53 L46 49 L49 50 L47 48 L54 46 L61 38 L63 39 L64 37 L66 39 L65 37 L68 36 L77 37 L80 35 L90 41 L90 38 L92 40 L91 37 L94 36 L88 35 L90 30 L91 35 L94 34 L96 26 L99 26 L102 23 L101 20 L104 21 L106 16 L109 17 L110 15 L108 14 L112 15 L114 12 L120 12Z"
-          />
-        </clipPath>
-        <clipPath id="wing-edge" clipPathUnits="objectBoundingBox">
-          <path
-            transform="scale(.00390625)"
-            d="M234 14 L242 21 L245 33 L240 74 L232 84 L229 95 L223 105 L209 112 L199 124 L187 130 L188 141 L186 140 L183 126 L178 126 L179 130 L182 131 L182 142 L186 144 L188 152 L187 160 L181 168 L165 176 L141 183 L125 192 L107 207 L104 206 L103 210 L93 213 L91 217 L82 218 L81 221 L71 222 L65 226 L60 224 L58 227 L52 228 L49 226 L38 228 L37 225 L34 227 L25 226 L26 223 L18 223 L8 214 L9 204 L6 205 L8 203 L6 201 L11 197 L11 189 L15 184 L15 180 L17 180 L16 178 L20 178 L22 173 L24 174 L30 168 L32 169 L33 166 L38 166 L39 163 L42 163 L44 155 L49 151 L55 151 L54 146 L56 144 L54 143 L65 139 L65 135 L63 136 L65 132 L74 127 L74 122 L72 121 L77 116 L82 115 L80 106 L91 99 L93 92 L109 85 L118 86 L120 89 L123 89 L124 86 L127 87 L125 84 L126 80 L122 82 L123 85 L117 83 L120 82 L122 71 L124 71 L123 78 L125 79 L129 71 L128 68 L133 66 L132 63 L136 63 L138 59 L143 58 L147 54 L164 48 L172 48 L173 45 L177 47 L191 41 L196 42 L200 38 L202 40 L205 36 L207 38 L209 34 L212 35 L217 32 L220 29 L219 27 L224 27 L226 19 L235 18 L238 27 L238 41 L236 41 L235 48 L231 52 L235 52 L235 60 L237 61 L235 61 L231 74 L222 80 L222 91 L216 99 L200 105 L205 108 L221 100 L227 89 L226 81 L233 78 L239 67 L239 54 L236 49 L239 49 L241 43 L242 29 L239 30 L241 29 L239 27 L241 26 L240 21 L234 15Z"
-          />
-        </clipPath>
         <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
         <symbol id="search" viewBox="0 0 24 24">
           <circle cx="10.5" cy="10.5" r="7.5" />
@@ -54,27 +55,40 @@
     <header>
       <a class="brand" href="#top"><img src="assets/mark.png" alt="Spirit Hero" /></a>
       <nav id="links" aria-label="Main">
-        <a href="#how">How it works</a>
-        <a href="#products">Products</a>
+        <a class="phone-link" href="tel:+18002399948">Call 1-800-239-9948</a
+        ><a href="#how">How it works</a>
+        <div class="products-menu">
+          <button id="products-open" aria-expanded="false" aria-controls="product-menu">
+            Products ⌄
+          </button>
+          <div id="product-menu" hidden>
+            <a href="#products"><span class="piece hoodie"></span>Popular products</a>
+            <a href="catalog/"><span class="piece cap"></span>View full catalog</a>
+            <a href="graduation/"><span class="piece tee"></span>Graduation</a
+            ><a href="yard-signs/"><img src="assets/kindergarten.png" alt="" />Yard signs</a>
+          </div>
+        </div>
         <a href="#fundraising">Fundraising</a>
         <div class="explore">
           <button id="more-toggle" aria-expanded="false" aria-controls="extra-links">
             More <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </button>
           <div id="extra-links">
-            <a href="#stores">Store options</a>
+            <a href="#stores">Store options</a><a href="flash-sales/">Flash sales</a
+            ><a href="on-demand/">On demand</a><a href="our-story/">Our story</a>
             <a href="#bulk">Bulk orders</a>
             <a href="#yard-signs">Yard signs</a>
             <a href="#reviews">Reviews</a>
-            <a href="#questions">FAQ</a>
-            <button data-view="guide">Help me choose</button>
+            <a href="faq/">FAQ</a>
+            <a href="help-me-choose/">Help me choose</a><a href="contact/">Contact us</a
+            ><a class="medium-call" href="tel:+18002399948">Call 1-800-239-9948</a>
           </div>
         </div>
         <button class="returning" data-search>
           <svg aria-hidden="true"><use href="#search" /></svg> Find a store
         </button>
       </nav>
-      <a class="book" data-view="demo" href="#demo">Book a demo</a>
+      <a class="book" data-view="demo" href="#demo">Book a call</a>
       <button
         class="toggle mobile"
         aria-labelledby="menu-label"
@@ -84,26 +98,14 @@
         <span id="menu-label" class="sr">Menu</span><svg><use href="#menu" /></svg>
       </button>
     </header>
+    <a class="direct" href="tel:+18002399948">1-800-239-9948</a>
     <main id="main">
       <div class="hero">
-        <div class="sky"></div>
-        <div class="embroidery" aria-hidden="true">
-          <svg viewBox="0 0 1440 540" preserveAspectRatio="none">
-            <path d="M-10 148 Q115 115 165 213 C205 310 306 280 279 240 C247 199 158 355 347 415" />
-            <path
-              d="M1455 88 Q1370 62 1290 153 C1220 250 1137 233 1157 190 C1179 146 1268 306 1060 381"
-            />
-          </svg>
-        </div>
-        <button class="flight bloom" aria-label="Try the smiling daisy design" data-pick="daisy">
-          <span class="patch daisy"></span>
-        </button>
-        <button class="flight sneaker" aria-label="Try the winged sneaker design" data-pick="track">
-          <span class="patch track"></span>
-        </button>
+        <div class="sky" aria-hidden="true"><div class="campaign"></div></div>
         <div class="pitch">
           <h1>
-            <span>Your merch store,</span><br /><em
+            <span><span>Your</span> <span>merch</span> <span>store,</span></span
+            ><br /><em
               >run by us.<svg aria-hidden="true" viewBox="0 0 370 26" preserveAspectRatio="none">
                 <path pathLength="1" d="M4 20 Q165 -5 365 14 Q185 7 124 22" /></svg
             ></em>
@@ -159,19 +161,19 @@
                 aria-expanded="false"
                 title="Name your sample store"
               >
-                <span class="store-name">Your store</span>
+                <span class="store-name">Name your store</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Zm10-10 5 5" />
                 </svg>
               </button>
             </h2>
             <form id="naming" hidden>
-              <label class="sr" for="shop-name">Your group or team name</label>
+              <label class="sr" for="print-name">Your group or team name</label>
               <input
-                id="shop-name"
+                id="print-name"
                 maxlength="48"
                 autocomplete="organization"
-                placeholder="Your group name"
+                placeholder="Team or group name"
               />
               <button aria-label="Save store name" type="submit">
                 <svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></svg>
@@ -181,7 +183,7 @@
               </button>
             </form>
             <div class="filters" role="group" aria-label="Product categories">
-              <button aria-pressed="true" data-group="all">All items</button>
+              <button aria-pressed="true" data-group="all">Popular products</button>
               <button aria-pressed="false" data-group="apparel">Apparel</button>
               <button aria-pressed="false" data-group="accessories">Accessories</button>
             </div>
@@ -218,18 +220,15 @@
           <div class="try">
             <span>Try a design</span>
             <div class="choices" role="group" aria-label="Sample design">
-              <button data-look="daisy" aria-label="Smiling daisy" aria-pressed="true">
-                <span class="patch daisy"></span>
+              <button data-look="letterpress" aria-label="Varsity lettering" aria-pressed="true">
+                <span class="patch letterpress"></span>
               </button>
               <button data-look="alpine" aria-label="Mountain sunrise" aria-pressed="false">
                 <span class="patch alpine"></span>
               </button>
-              <button data-look="track" aria-label="Winged sneaker" aria-pressed="false">
-                <span class="patch track"></span>
-              </button>
             </div>
-            <a class="text-link" data-view="gallery" href="#gallery"
-              >More design ideas <svg><use href="#arrow" /></svg
+            <a class="text-link" href="catalog/"
+              >View full catalog <svg><use href="#arrow" /></svg
             ></a>
           </div>
           <div class="share-row" hidden>
@@ -245,7 +244,7 @@
         <div><b>100,000+</b> orders fulfilled</div>
         <div><b>$400,000+</b> returned to schools</div>
         <div><b>100%</b> of your markup goes to you</div>
-        <a data-view="about" href="#about"
+        <a href="our-story/"
           >Our story <svg><use href="#arrow" /></svg
         ></a>
       </aside>
@@ -309,7 +308,7 @@
         <div class="actions plan-links">
           <button class="btn" data-view="plan">
             Plan my order <svg><use href="#arrow" /></svg></button
-          ><button class="text-link" data-view="guide">Compare options</button>
+          ><a class="text-link" href="help-me-choose/">Help me choose →</a>
         </div>
       </section>
 
@@ -453,14 +452,11 @@
       </section>
 
       <section id="bulk" class="wrap columns section bulk">
-        <figure class="crate">
-          <img
-            src="assets/shipment.webp"
-            width="1254"
-            height="1254"
-            loading="lazy"
-            alt="An open box of folded shirts and a matching embroidered cap"
-          />
+        <figure class="crate" data-product="apparel" aria-label="Bulk product preview">
+          <div class="assortment" aria-hidden="true">
+            <span class="stock tee"></span><span class="stock cap"></span><span class="stock tote"></span
+            ><span class="stock hoodie"></span>
+          </div>
           <div class="manifest" aria-hidden="true">
             <img src="assets/mark.png" alt="" /><small>Bulk order</small
             ><strong id="box-label">48 × Apparel</strong>
@@ -493,9 +489,7 @@
             <button class="btn" type="submit">
               Get a bulk quote <svg><use href="#arrow" /></svg>
             </button>
-            <button class="text-link" type="button" data-view="catalog">
-              Browse the catalog <svg><use href="#arrow" /></svg>
-            </button>
+            <a class="text-link" href="bulk-orders/">Bulk order details →</a>
           </form>
         </div>
       </section>
@@ -510,21 +504,29 @@
             </p>
             <div class="sign-choice" role="group" aria-label="Yard sign style">
               <button data-personal="no" aria-pressed="false"><span>Class sign</span><b>$20</b></button>
-              <button data-personal="yes" aria-pressed="true"><span>With a name</span><b>$25</b></button>
+              <button data-personal="yes" aria-pressed="true"><span>With a name</span><b>$25</b></button
+              ><button data-personal="photo" aria-pressed="false">
+                <span>Name + photo</span><b>Ask us</b>
+              </button>
             </div>
             <p class="included">
-              24 signs minimum. Each price includes design, shipping and a 30-inch H-stake.
+              24 signs minimum. Prices include design, shipping and a 30-inch H-stake.
             </p>
-            <button class="btn" data-view="signs">
-              Plan a sign sale <svg><use href="#arrow" /></svg>
-            </button>
-            <a
-              class="text-link"
-              href="https://spirithero.com/pages/how-it-works-yard-signs"
-              target="_blank"
-              rel="noopener"
-              >How yard signs work ↗</a
+            <div id="photo-tools" hidden>
+              <label
+                >Preview a photo<input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  id="portrait" /></label
+              ><small role="status"
+                >Preview only. The photo stays on this device. Confirm pricing and availability with our
+                team.</small
+              >
+            </div>
+            <a class="btn" id="sign-start" href="https://spirithero.com/pages/yard-sign-in-take-form"
+              >Start a sign sale ↗</a
             >
+            <a class="text-link" href="yard-signs/">How yard signs work →</a>
           </div>
           <div class="yard">
             <div class="confetti" aria-hidden="true">
@@ -550,6 +552,7 @@
             <div class="stakes"></div>
             <div class="board">
               <div class="frame">
+                <img id="headshot" alt="Graduate preview" hidden />
                 <svg class="grad-cap" aria-hidden="true" viewBox="0 0 100 45">
                   <path fill="currentColor" d="m2 14 48-14 48 14-48 14zM22 24v12q28 15 56 0V24l-28 8z" />
                   <path d="m90 16 0 21" stroke-width="4" />
@@ -632,7 +635,7 @@
           <div class="notes">
             <figure class="postcard" aria-live="polite">
               <div class="note-head" aria-hidden="true">
-                <span>“</span><span class="patch daisy"></span>
+                <span>“</span><span class="patch letterpress"></span>
               </div>
               <blockquote>“Jed and his team couldn’t have made it easier for me.”</blockquote>
               <figcaption>Rachel · Spirit Hero customer</figcaption>
@@ -648,12 +651,26 @@
           </div>
         </div>
       </section>
+      <section class="origin wrap">
+        <img src="assets/matt.png" alt="Matt, Spirit Hero founder" loading="lazy" />
+        <div>
+          <p class="kicker">Our story</p>
+          <h2>It started with <em>one PTA dad.</em></h2>
+          <p>
+            When Matt volunteered to run spirit wear, his living room filled up with boxes. His mom
+            helped sort shirts. Then he built an online store so families could choose their sizes and
+            pay from home.
+          </p>
+          <a class="text-link" href="our-story/">Meet Matt and the team →</a>
+        </div>
+      </section>
       <section id="questions" class="wrap section columns faq">
         <div>
           <p class="kicker">Frequently asked questions</p>
           <h2>Ask <em>away.</em></h2>
+          <a class="text-link" href="faq/">Search all FAQs →</a>
           <p class="question-lede">Need help with your order or store?</p>
-          <a class="text-link" data-view="support" href="#support"
+          <a class="text-link" href="contact/"
             >Ask our team <svg><use href="#arrow" /></svg
           ></a>
           <a class="hotline" href="tel:+18002399948">1-800-239-9948</a>
@@ -684,7 +701,7 @@
             <p>
               Collect orders for two to three weeks. We print them together for lower prices and ship
               them free to one location, individually bagged and labeled.
-              <a href="#how" data-view="guide">See ordering options.</a>
+              <a href="help-me-choose/">See ordering options.</a>
             </p>
           </details>
           <details data-subject="orders">
@@ -719,7 +736,7 @@
             <p>
               <button data-search>Search by name</button> or use the link from your organizer. If you
               need help with an order,
-              <a data-view="support" href="#support">contact our team.</a>
+              <a href="contact/">contact our team.</a>
             </p>
           </details>
         </div>
@@ -766,16 +783,16 @@
       </div>
       <div>
         <h3>Resources</h3>
-        <button data-view="catalog">Product catalog</button>
+        <a href="catalog/">Product catalog</a><a href="graduation/">Graduation</a>
         <a data-view="gallery" href="#gallery">Design ideas</a
         ><a href="https://spirithero.com/pages/color-chart">Color chart</a
         ><a href="https://spirithero.com/pages/spirit-hero-timeline">Timeline</a
-        ><a href="#reviews">Reviews</a><a href="#questions">FAQ</a>
+        ><a href="#reviews">Reviews</a><a href="faq/">FAQ</a>
       </div>
       <div>
         <h3>Spirit Hero</h3>
-        <a data-view="about" href="#about">Our story</a><a data-view="demo" href="#demo">Book a demo</a
-        ><a data-view="support" href="#support">Contact us</a
+        <a href="our-story/">Our story</a><a data-view="demo" href="#demo">Book a demo</a
+        ><a href="contact/">Contact us</a
         ><a href="https://www.instagram.com/spirithero_com/">Instagram ↗</a>
       </div>
       <div class="legal">
@@ -802,9 +819,7 @@
       </div>
       <p role="status" id="message"></p>
       <div class="matches"></div>
-      <a class="text-link" href="https://spirithero.com/#school-search"
-        >Open Spirit Hero’s store directory <svg><use href="#arrow" /></svg
-      ></a>
+      <a class="text-link" href="contact/">Need help finding a store?</a>
     </dialog>
     <dialog id="detail" aria-labelledby="product-title">
       <button class="close" aria-label="Close">
@@ -816,6 +831,7 @@
         <h2 id="product-title"></h2>
         <p id="caption" aria-live="polite"></p>
         <div id="variants"></div>
+        <a class="text-link" id="specs" href="catalog/">Product details →</a>
         <a class="btn" data-view="plan" href="#plan"
           >Plan my order <svg><use href="#arrow" /></svg
         ></a>

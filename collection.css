@@ -727,7 +727,7 @@ main > .numbers {
 .note-head .patch {
   margin: 0;
   transform: rotate(12deg);
-  clip-path: url(#bloom-edge);
+  clip-path: none;
   width: clamp(48px, 5.2vw, 88px);
 }
 .testimonial .postcard blockquote {

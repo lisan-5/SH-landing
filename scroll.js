@@ -32,19 +32,10 @@
     function scene(selector, draw) {
       scenes.push({ el: one(selector), draw });
     }
-    const bloom = track('.flight.bloom', [
-      { transform: 'translate(0,0) rotate(0deg)' },
-      { transform: 'translate(-17%,22%) rotate(-29deg)' },
-      { transform: 'translate(15%,50%) rotate(-85deg)' },
+    const campaign = track('.campaign', [
+      { transform: 'scale(1.005) translateY(0)' },
+      { transform: 'scale(1.14) translateY(5%)' },
     ]);
-    const shoe = track('.flight.sneaker', [
-      { transform: 'translate(0,0) rotate(0deg)' },
-      { transform: 'translate(12%,25%) rotate(9deg)' },
-      { transform: 'translate(-26%,65%) rotate(-21deg)' },
-    ]);
-    const threads = all('.embroidery path').map((el) =>
-      track(el, [{ strokeDashoffset: '0px' }, { strokeDashoffset: '-160px' }]),
-    );
     const pitch = track('.pitch', [
       { translate: '0 0', scale: 1 },
       { translate: '0 12%', scale: 0.93 },
@@ -55,10 +46,8 @@
     ]);
     scene('.hero', (top, h, v) => {
       const p = -top / Math.min(v * 0.68, 620);
-      bloom(p);
-      shoe(p);
+      campaign(p);
       pitch(p);
-      threads.forEach((fn) => fn(p));
       shop(p, 0, 0.75);
     });
 
@@ -75,6 +64,22 @@
       items.forEach((fn, i) =>
         fn(depth, Math.min(h * 0.11, v * 0.06) * i, Math.min(v * 0.57, h * 0.86) + i * 18),
       );
+    });
+    const portrait = track('.origin img', [
+      { rotate: '-12deg', scale: 0.76, translate: '0 10%' },
+      { rotate: '2deg', scale: 1.035, translate: '0 0', offset: 0.78 },
+      { rotate: '0deg', scale: 1, translate: '0 0' },
+    ]);
+    const copy = all('.origin > div > *').map((el) =>
+      track(el, [
+        { opacity: 0, translate: '0 26px' },
+        { opacity: 1, translate: '0 0' },
+      ]),
+    );
+    scene('.origin', (top, h, v) => {
+      const p = (v - top) / Math.min(h, v * 0.65);
+      portrait(p, 0, 0.82);
+      copy.forEach((draw, i) => draw(p, 0.05 + i * 0.08, 0.53 + i * 0.08));
     });
     const proof = track('.proof', [
       { translate: '85% 62%', rotate: '-11deg', scale: 0.92 },
@@ -204,11 +209,47 @@
       packing(p, 0.08, 0.78);
       stamp(p, 0.7, 0.99);
     });
-    const bulk = track('.crate>img', [
-      { clipPath: 'inset(15% 31% 15% 31% round 36%)', scale: 1.09 },
-      { clipPath: 'inset(0% 0% 0% 0% round 0%)', scale: 1 },
+    // A parcel follows the delivery route as the label folds into place.
+    const route = track('.route', [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }]);
+    const envelope = track('.envelope', [
+      { translate: '-70% 70%', rotate: '-24deg', scale: 0.7 },
+      { translate: '4% -5%', rotate: '4deg', scale: 1.025, offset: 0.83 },
+      { translate: '0 0', rotate: '0deg', scale: 1 },
     ]);
-    scene('.crate>img', (top, h, v) => bulk(v - top, 0, Math.min(v * 0.63, h * 0.89)));
+    const flap = track('.flap', [
+      { transform: 'perspective(450px) rotateX(-150deg)' },
+      { transform: 'perspective(450px) rotateX(0deg)' },
+    ]);
+    const door = track('.front-door', [{ scale: 0 }, { scale: 1.16, offset: 0.76 }, { scale: 1 }]);
+    scene('.home-art', (top, h, v) => {
+      const p = (v - top) / Math.min(h, v * 0.6);
+      route(p, 0, 0.95);
+      envelope(p, 0.02, 0.78);
+      flap(p, 0.48, 0.84);
+      door(p, 0.63, 0.96);
+    });
+    const scoreboard = track('.scoreboard', [
+      { translate: '0 12%', rotate: '6deg' },
+      { translate: '0 0', rotate: '0deg' },
+    ]);
+    scene('.score-wrap', (top, h, v) => scoreboard(v - top, 0, Math.min(h, v * 0.6)));
+    const packs = all('.stock').map((node, i) =>
+      track(node, [
+        { translate: (i % 2 ? 40 : -40) + '% 55%', rotate: (i % 2 ? 26 : -26) + 'deg', scale: 0.72 },
+        { translate: '0 -2%', rotate: '0deg', scale: 1.025, offset: 0.86 },
+        { translate: '0 0', rotate: '0deg', scale: 1 },
+      ]),
+    );
+    const tag = track('.manifest', [
+      { translate: '-32% -90%', scale: 1.45, opacity: 0 },
+      { translate: '0 0', scale: 0.92, opacity: 1, offset: 0.8 },
+      { translate: '0 0', scale: 1, opacity: 1 },
+    ]);
+    scene('.crate', (top, h, v) => {
+      const p = (v - top) / Math.min(h, v * 0.72);
+      packs.forEach((fn, i) => fn(p, 0.08 * i, 0.54 + 0.08 * i));
+      tag(p, 0.56, 0.94);
+    });
     const sign = ['.yard .board', '.yard .stakes'].map((selector) =>
       track(selector, [
         { translate: '0 152%', rotate: '11deg' },
@@ -238,12 +279,27 @@
       tags.forEach((fn, i) => fn(p, 0.05 + i * 0.09, 0.68 + i * 0.17));
     });
 
-    const logo = track('.footer-mark img', [
-      { translate: '0 109%', rotate: '4deg' },
-      { translate: '0 -3%', rotate: '-.3deg', offset: 0.88 },
-      { translate: '0 0', rotate: '0deg' },
-    ]);
-    scene('.footer-mark', (top, h, v) => logo(v - top, 0, h));
+    // Boundaries follow the transparent gutters of the official wordmark.
+    const cuts = [0, 12.15, 22.45, 28.1, 39.15, 44.8, 55.8, 67.1, 76.9, 87.95, 100];
+    const letters = document.createElement('span');
+    letters.className = 'letters';
+    letters.setAttribute('aria-hidden', 'true');
+    const logo = cuts.slice(1).map((edge, i) => {
+      const glyph = document.createElement('span');
+      glyph.className = 'footer-letter';
+      glyph.style.clipPath = 'inset(0 ' + (100 - edge) + '% 0 ' + cuts[i] + '%)';
+      letters.append(glyph);
+      return track(glyph, [
+        { translate: '0 104%' },
+        { translate: '0 -3%', offset: 0.83 },
+        { translate: '0 0' },
+      ]);
+    });
+    one('.footer-mark').append(letters);
+    scene('.footer-mark', (top, h, v) => {
+      const p = (v - top) / h;
+      logo.forEach((fn, i) => fn(p, 0.045 * i, 0.72 + 0.045 * i));
+    });
 
     // Text enters once per pass. Never hide it if the reader jumps to an anchor.
     const groups = new Map();
@@ -323,6 +379,8 @@
       groups.set(el, [...el.querySelectorAll(selector)]);
       show.observe(el);
     }
+    reveal('.faq .answers', ':scope > details');
+    reveal('#bulk-start', ':scope > label,:scope > button');
     reveal('main>.numbers', ':scope > *');
     reveal('.process>.center', ':scope > *');
     for (const selector of [
@@ -360,10 +418,10 @@
     // Capture the previous material before the store swaps the active print.
     // The old print peels away to reveal the chosen artwork without hiding the item.
     const peel = (event) => {
-      const target = event.target.closest('[data-look],[data-pick]');
+      const target = event.target.closest('[data-look]');
       if (!target || !target.closest('.hero') || root.hasAttribute('data-custom')) return;
-      const style = document.documentElement.dataset.design || 'daisy';
-      if ((target.dataset.look || target.dataset.pick) === style) return;
+      const style = document.documentElement.dataset.design || 'letterpress';
+      if (target.dataset.look === style) return;
       all('.shelf .tile').forEach((tile, i) => {
         if (!tile.offsetWidth) return;
         tile.querySelector('.old-print')?.remove();
@@ -459,6 +517,7 @@
       window.removeEventListener('resize', resize);
       window.removeEventListener('pageshow', resize);
       one('.hero').removeEventListener('click', peel, true);
+      letters.remove();
       sizes.disconnect();
       show.disconnect();
       for (const animation of [...animations, ...reveals]) animation.cancel();

@@ -6,7 +6,7 @@ const project = {
   name: '',
   color: '#6328a0',
   logo: null,
-  style: 'daisy',
+  style: 'letterpress',
   garments: [],
   group: 'Team',
   amount: 75,
@@ -103,11 +103,76 @@ function drawItem(ctx, sheet, i, logo) {
     ctx.globalAlpha = 1;
   }
 }
+// Render lettering once per group and reuse the art in the downloadable board.
+function groupPrint(index, name = project.name) {
+  const c = canvas(700, 440);
+  const dark = index === 2;
+  const ink = dark ? '#fff6d8' : '#381958';
+  const edge = dark ? '#ffc450' : '#fff8ed';
+  const words = name.trim().toUpperCase().split(/\s+/);
+  let cut = 1;
+  for (let i = 2; i < words.length; i++) {
+    const width = (k) => Math.max(words.slice(0, k).join(' ').length, words.slice(k).join(' ').length);
+    if (width(i) < width(cut)) cut = i;
+  }
+  const lines = name ? [words.slice(0, cut).join(' '), words.slice(cut).join(' ')] : ['SPIRIT', 'HERO'];
+  c.textAlign = 'center';
+  c.translate(350, 0);
+  c.lineJoin = 'round';
+  c.font = '900 189px Georgia,serif';
+  c.fillStyle = ink;
+  c.strokeStyle = edge;
+  lines.filter(Boolean).forEach((line, i) => {
+    const y = lines[1] ? 180 + i * 155 : 249;
+    c.lineWidth = 18;
+    c.strokeText(line, 0, y, 650);
+    c.fillText(line, 0, y, 650);
+    c.lineWidth = 3;
+    c.strokeStyle = ink;
+    c.strokeText(line, 0, y, 650);
+    c.strokeStyle = edge;
+  });
+  c.font = '700 57px Arial';
+  c.fillText('★   ★   ★', 0, 420);
+  c.fillRect(-260, 392, 126, 10);
+  c.fillRect(134, 392, 126, 10);
+  return c.canvas;
+}
+let printedName,
+  printJob = 0;
+async function refreshPrint(name = project.name) {
+  if (printedName === name) return;
+  printedName = name;
+  const id = ++printJob;
+  const sheet = await blanks;
+  if (id !== printJob) return;
+  const board = canvas(1280, 1280);
+  placements.forEach(([col, row], i) => {
+    const area = canvas(640, 640);
+    drawItem(area, sheet, i, groupPrint(i, name));
+    board.drawImage(area.canvas, col * 640, row * 640);
+  });
+  board.canvas.toBlob(
+    (blob) => {
+      if (id !== printJob || !blob) return;
+      const old = refreshPrint.url;
+      refreshPrint.url = URL.createObjectURL(blob);
+      root.style.setProperty('--imprint', 'url(' + refreshPrint.url + ')');
+      if (old) URL.revokeObjectURL(old);
+    },
+    'image/webp',
+    0.91,
+  );
+}
 function showCustomer() {
+  refreshPrint();
   const custom = !!project.logo && project.style === 'custom';
   root.toggleAttribute('data-custom', custom);
   root.style.setProperty('--brand', project.color);
-  all('.store-name').forEach((node) => (node.textContent = project.name || 'Your store'));
+  all('.store-name').forEach(
+    (node) =>
+      (node.textContent = project.name || (node.closest('#rename') ? 'Name your store' : 'Your store')),
+  );
   one('.share-row').hidden = !(project.name || project.logo);
   one('.preview span').textContent = project.logo ? 'Edit logo' : 'Add your logo';
   one('#rename').setAttribute(
@@ -260,7 +325,7 @@ async function saveBoard(button) {
     const ctx = canvas(1600, 735),
       style = project.style;
     const sheet = await imgFrom(
-      merchSheets[style === 'custom' ? 'plain' : style === 'daisy' ? 'items' : style],
+      merchSheets[style === 'custom' ? 'plain' : style === 'letterpress' ? 'plain' : style],
     );
     const brand = await imgFrom(merchSheets.mark);
     ctx.fillStyle = '#faf9f7';
@@ -273,7 +338,12 @@ async function saveBoard(button) {
     fit(ctx, brand, 1210, 68, 330, 78);
     products.forEach((product, i) => {
       const c = canvas(650, 650);
-      drawItem(c, sheet, i, style === 'custom' ? project.logo : null);
+      drawItem(
+        c,
+        sheet,
+        i,
+        style === 'custom' ? project.logo : style === 'letterpress' ? groupPrint(i) : null,
+      );
       const x = 54 + i * 380;
       ctx.drawImage(c.canvas, x, 190, 350, 350);
       ctx.font = '550 27px Inter,Arial';
@@ -319,11 +389,12 @@ showCustomer();
 // Edit the preview inline. Only a confirmed name is shared with the order planner.
 const rename = one('#rename');
 const naming = one('#naming');
-const shopName = one('#shop-name');
+const shopName = one('#print-name');
 function editStoreName(open, restoreFocus = true) {
   rename.setAttribute('aria-expanded', String(open));
   rename.closest('h2').hidden = open;
   naming.hidden = !open;
+  if (!open) refreshPrint();
   if (open) {
     shopName.value = project.name;
     shopName.focus();
@@ -332,13 +403,29 @@ function editStoreName(open, restoreFocus = true) {
     rename.focus({ preventScroll: true });
   }
 }
+shopName.addEventListener('input', () => {
+  if (project.style === 'letterpress') refreshPrint(shopName.value.trim());
+});
 rename.onclick = () => editStoreName(true);
 naming.onsubmit = (e) => {
   e.preventDefault();
   project.name = shopName.value.trim();
+  if (!project.logo) useSample('letterpress');
   showCustomer();
   renderPreview();
   editStoreName(false);
+  if (!reducedMotion.matches && project.style === 'letterpress') {
+    products.forEach((el, i) =>
+      el.querySelector('.piece').animate(
+        [
+          { filter: 'brightness(1)', scale: 1 },
+          { filter: 'brightness(1.06)', scale: 1.065, offset: 0.4 },
+          { filter: 'brightness(1)', scale: 1 },
+        ],
+        { duration: 480, delay: i * 70, easing: 'ease-out' },
+      ),
+    );
+  }
   one('#update').textContent = project.name
     ? 'Store preview named ' + project.name
     : 'Store name cleared';

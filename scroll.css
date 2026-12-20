@@ -546,20 +546,14 @@ main > .numbers a {
   .choreography .handset .piece {
     position: relative;
   }
-  .choreography:is([data-design='daisy'], [data-custom], :not([data-design])) .handset .blank-item {
+  .choreography:is([data-design='letterpress'], [data-custom], :not([data-design])) .handset .blank-item {
     position: absolute;
     inset: 0;
     display: block;
     background: url(assets/plain.webp) 0 0/200% 200% no-repeat;
   }
-  .choreography .hero .flight .patch {
-    animation:
-      landing 0.88s 0.15s cubic-bezier(0.2, 0.8, 0.26, 1) backwards,
-      drift 4s 1s ease-in-out 1;
-  }
-  .choreography .hero .flight.sneaker .patch {
-    animation-delay: 0.23s, 1.18s;
-  }
+
+
   @keyframes drift {
     45% {
       translate: 0 -10px;

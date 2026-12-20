@@ -29,7 +29,7 @@
   --secondary: #504957;
   --rule: #29153f21;
   --paper: #fcfbf9;
-  --sheet: url(assets/items.webp);
+  --sheet: var(--imprint,url(assets/plain.webp));
   --position: 0 100%;
   --gutter: clamp(10px, 1.15vw, 25px);
   --display: Merch, Inter, sans-serif;
@@ -588,7 +588,7 @@ summary {
   background-position: 100% 100%;
 }
 .tote,
-.daisy {
+.letterpress {
   background-position: 0 100%;
 }
 .patch {

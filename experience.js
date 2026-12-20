@@ -48,20 +48,6 @@ pages.setup = () => {
     '<button class="under" data-view="create">Back to setup</button>',
   );
 };
-for (const el of all('.flight')) {
-  el.onclick = () => {
-    useSample(el.dataset.pick);
-    one('[data-group=all]').click();
-    one('#products').scrollIntoView({ block: 'center' });
-    const option = one('.store [data-look=' + el.dataset.pick + ']');
-    option.focus({ preventScroll: true });
-    one('#update').textContent = collection[el.dataset.pick][0] + ' applied to all items';
-    animateOnce('.shelf .piece', [
-      { scale: 0.89, opacity: 0.5 },
-      { scale: 1, opacity: 1 },
-    ]);
-  };
-}
 function animateOnce(selector, frames) {
   if (reducedMotion.matches) return;
   all(selector).forEach((el, i) =>
@@ -77,13 +63,53 @@ pages.repeat = () => {
   project.method = 'repeat';
   pages.plan();
 };
-for (const b of all('.reviews button'))
-  b.addEventListener('click', () =>
-    animateOnce('blockquote,figcaption', [
-      { opacity: 0, translate: (b === one('.reviews button') ? '-' : '') + '20px 0' },
-      { opacity: 1, translate: '0' },
-    ]),
-  );
+// Capture the outgoing card before the review text changes.
+const deck = one('.notes');
+one('.reviews').addEventListener(
+  'click',
+  (e) => {
+    const button = e.target.closest('button');
+    if (!button || reducedMotion.matches || !deck.animate) return;
+    const card = one('.postcard:not(.outgoing)');
+    const outgoing = card.cloneNode(true);
+    outgoing.removeAttribute('aria-live');
+    outgoing.setAttribute('aria-hidden', 'true');
+    outgoing.classList.add('outgoing');
+    deck.querySelector('.outgoing')?.remove();
+    const dir = button === one('.reviews button') ? 1 : -1;
+    outgoing.style.cssText =
+      'position:absolute;inset:' +
+      card.offsetTop +
+      'px auto auto ' +
+      card.offsetLeft +
+      'px;width:' +
+      card.offsetWidth +
+      'px;height:' +
+      card.offsetHeight +
+      'px;z-index:3;pointer-events:none;';
+    card.after(outgoing);
+    outgoing.animate(
+      [
+        { transform: 'none', opacity: 1 },
+        {
+          transform: 'translate(' + dir * 14 + '%,-10%) rotate(' + dir * 10 + 'deg)',
+          opacity: 0.9,
+          offset: 0.5,
+        },
+        { transform: 'translate(' + dir * 22 + '%,6%) rotate(' + dir * 18 + 'deg)', opacity: 0 },
+      ],
+      { duration: 460, easing: 'ease-in', fill: 'forwards' },
+    ).onfinish = () => outgoing.remove();
+    card.animate(
+      [
+        { scale: 0.91, rotate: -dir * 5 + 'deg' },
+        { scale: 1, rotate: '0deg' },
+      ],
+      { duration: 600, easing: 'cubic-bezier(.2,.75,.2,1)' },
+    );
+  },
+  true,
+);
 one('#grad').addEventListener('change', () =>
   animateOnce('.board', [{ rotate: '0deg' }, { rotate: '2.5deg' }, { rotate: '0deg' }]),
 );

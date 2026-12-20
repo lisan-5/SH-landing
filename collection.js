@@ -55,7 +55,41 @@
 
   const kind = one('#bulk-product'),
     amount = one('#bulk-count');
+  const crate = one('.crate');
+  const packingOrder = {
+    apparel: ['tote', 'cap', 'tee', 'hoodie'],
+    hat: ['hoodie', 'tote', 'tee', 'cap'],
+    tote: ['cap', 'tee', 'hoodie', 'tote'],
+  };
+  function pack(kind) {
+    const order = packingOrder[kind] || ['tee', 'hoodie', 'cap', kind];
+    crate.dataset.product = kind;
+    all('.stock').forEach((node, i) => {
+      node.className = 'stock ' + order[i];
+      if (!reducedMotion.matches && node.animate) {
+        node
+          .getAnimations()
+          .filter((a) => a.id === 'pack')
+          .forEach((a) => a.cancel());
+        node.animate(
+          [
+            { transform: 'translateY(16%) scale(.82)', opacity: 0.1 },
+            { transform: 'translateY(-3%) scale(1.03)', opacity: 1, offset: 0.75 },
+            { transform: 'none', opacity: 1 },
+          ],
+          {
+            duration: 480,
+            delay: i * 55,
+            easing: 'cubic-bezier(.2,.7,.3,1)',
+            fill: 'backwards',
+            id: 'pack',
+          },
+        );
+      }
+    });
+  }
   function orderLabel() {
+    if (crate.dataset.product !== kind.value) pack(kind.value);
     const [name, min] = ranges[kind.value];
     const valid = amount.validity.valid;
     one('#box-label').textContent =
@@ -74,7 +108,8 @@
     e.preventDefault();
     project.kind = kind.value;
     project.amount = amount.valueAsNumber;
-    navigate('bulk');
+    const id = { hat: 'cap', signs: 'grad-signs' }[kind.value] || kind.value;
+    location.href = 'bulk-orders/?item=' + id + '&qty=' + amount.valueAsNumber + '#quote';
   };
   function choose(group, b) {
     all(group).forEach((el) => el.setAttribute('aria-pressed', String(el === b)));
@@ -82,7 +117,7 @@
   for (const b of all('[data-personal]'))
     b.onclick = () => {
       choose('[data-personal]', b);
-      const personal = b.dataset.personal === 'yes';
+      const personal = b.dataset.personal !== 'no';
       one('.grad-name').hidden = !personal;
       one('.grad-greeting').hidden = personal;
       one('.sign-form').classList.toggle('class-only', !personal);
@@ -146,7 +181,6 @@
       },
       { threshold: 0.22 },
     );
-    for (const item of all('.envelope,.manifest,.scoreboard,.postcard,.front-door'))
-      observer.observe(item);
+    for (const item of all('.postcard')) observer.observe(item);
   }
 })();

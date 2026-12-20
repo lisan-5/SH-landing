@@ -1,4 +1,4 @@
-/* Thread and embroidered samples */
+/* Campaign and product previews */
 .fund {
   overflow-x: clip;
 }
@@ -35,53 +35,6 @@
 }
 .pitch .actions .btn:first-child:hover {
   background: #4b127e;
-}
-.embroidery {
-  position: absolute;
-  inset: var(--gutter) var(--gutter) auto;
-  z-index: -1;
-  height: clamp(420px, 40vw, 820px);
-  overflow: hidden;
-  border-radius: var(--radius);
-}
-.embroidery svg {
-  width: 100%;
-  height: 100%;
-  stroke: #fffefa;
-  stroke-dasharray: 6 7;
-  stroke-width: 2.3;
-  filter: drop-shadow(0 1px 1px #4720742c);
-}
-.flight {
-  position: absolute;
-  z-index: 1;
-  width: clamp(94px, 10.3vw, 195px);
-  filter: drop-shadow(0 10px 9px #29163638) drop-shadow(0 2px 1px #29163630);
-  border-radius: 50%;
-}
-.flight .patch {
-  transition: transform 0.38s cubic-bezier(0.15, 0.8, 0.21, 1.38);
-}
-.flight:hover .patch,
-.flight:focus-visible .patch {
-  transform: rotate(12deg) scale(1.1);
-}
-.flight.bloom {
-  left: 9.4%;
-  top: clamp(147px, 13vw, 272px);
-  rotate: -16deg;
-}
-.flight.sneaker {
-  right: 8%;
-  top: clamp(166px, 14.8vw, 320px);
-  width: clamp(115px, 12.3vw, 244px);
-  rotate: 13deg;
-}
-.flight .daisy {
-  clip-path: url(#bloom-edge);
-}
-.flight .track {
-  clip-path: url(#wing-edge);
 }
 .hero .store {
   position: relative;
@@ -122,12 +75,6 @@
   background: #ede2fc;
 }
 @media (max-width: 1000px) {
-  .flight.bloom {
-    left: 6%;
-  }
-  .flight.sneaker {
-    right: 4%;
-  }
   .pitch p {
     max-width: 59%;
   }
@@ -140,17 +87,7 @@
     max-width: 69%;
     font-size: clamp(14px, 3.85vw, 17px);
   }
-  .flight.bloom {
-    top: calc(128px + 22vw);
-    left: 2.8%;
-    width: 12vw;
-  }
-  .flight.sneaker {
-    top: calc(168px + 23vw);
-    right: 2.8%;
-    width: 13vw;
-    rotate: 4deg;
-  }
+
   .embroidery {
     display: none;
   }
@@ -165,12 +102,6 @@
   .pitch .btn {
     font-size: 12.5px;
     padding-inline: 1em;
-  }
-  .flight.bloom {
-    top: 187px;
-  }
-  .flight.sneaker {
-    top: 229px;
   }
 }
 /* Store opening */
@@ -598,32 +529,6 @@ footer .legal {
       stroke-dashoffset: 0;
     }
   }
-  @keyframes thread {
-    from {
-      stroke-dashoffset: 170;
-      opacity: 0;
-    }
-    to {
-      stroke-dashoffset: 0;
-      opacity: 0.95;
-    }
-  }
-  @keyframes landing {
-    0% {
-      scale: 0.65;
-      opacity: 0;
-      transform: rotate(-19deg);
-    }
-    65% {
-      scale: 1.06;
-      opacity: 1;
-      transform: rotate(5deg);
-    }
-    100% {
-      scale: 1;
-      transform: rotate(0);
-    }
-  }
   .pitch,
   .hero .store,
   .shelf button:not([hidden]) {
@@ -649,22 +554,6 @@ footer .legal {
     animation-delay: 0.23s;
   }
 
-  .embroidery path {
-    animation: thread 2.2s 0.25s ease-out backwards;
-  }
-  .flight .patch {
-    animation: landing 0.88s 0.15s cubic-bezier(0.2, 0.8, 0.26, 1) backwards;
-  }
-  .flight.sneaker .patch {
-    animation-delay: 0.23s;
-  }
-  .flight {
-    translate: var(--offset-x, 0px) var(--offset-y, 0px);
-    transition: translate 0.75s cubic-bezier(0.21, 0.68, 0.26, 1);
-  }
-  .flight.sneaker {
-    translate: calc(-1 * var(--offset-x, 0px)) calc(-1 * var(--offset-y, 0px));
-  }
   .store-head,
   .shelf .tile,
   .try {

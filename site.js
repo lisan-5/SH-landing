@@ -6,7 +6,12 @@ const header = one('header');
 const menu = one('.toggle');
 const finder = one('#finder');
 const detail = one('#detail');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (localPreview && (systemMotion.matches || previewMotion)) {
+  const link = document.createElement('a');
+  link.href = previewMotion ? '?motion=off' : '?motion=on';
+  link.textContent = previewMotion ? 'Use system motion settings' : 'Preview animations';
+  one('#extra-links').prepend(link);
+}
 
 function setMenu(open) {
   header.classList.toggle('open', open);
@@ -23,7 +28,7 @@ window.addEventListener('scroll', updateHeader, { passive: true });
 menu.addEventListener('click', (event) => {
   setMenu(!header.classList.contains('open'));
   if (event.detail === 0 && header.classList.contains('open')) {
-    one('#links a').focus();
+    one('#links a[href="#how"]').focus();
   }
 });
 document.addEventListener('click', (event) => {
@@ -57,9 +62,8 @@ for (const dialog of all('dialog')) {
 
 // All changes to the sample store stay on this device.
 const collection = {
-  daisy: ['Smiling daisy', 'Lilac', 'Golden yellow', 'Deep purple', 'Natural canvas'],
+  letterpress: ['Varsity lettering', 'Lilac', 'Golden yellow', 'Deep purple', 'Natural canvas'],
   alpine: ['Mountain sunrise', 'Forest green', 'Burnt orange', 'Ocean blue', 'Natural canvas'],
-  track: ['Winged sneaker', 'Heather gray', 'Navy', 'Washed red', 'Natural canvas'],
 };
 const products = all('[data-item]');
 let productIndex = 0;
@@ -67,6 +71,7 @@ const root = document.documentElement;
 one('#variants').append(one('.choices').cloneNode(true));
 
 function describeProduct() {
+  one('#specs').href = 'product-' + products[productIndex].dataset.item + '/';
   const design = collection[root.dataset.design];
   const title = products[productIndex].querySelector('.name').textContent;
   one('#product-title').textContent = title;
@@ -164,8 +169,7 @@ function storeLink(store) {
 }
 
 async function searchStores(term) {
-  const url = new URL('https://app.spirithero.com/process-on-request.php');
-  url.search = new URLSearchParams({ stkn: '', rfor: 'search_collection', search: term });
+  const url = '/api/stores?q=' + encodeURIComponent(term);
   const current = new AbortController();
   request = current;
   const timeout = setTimeout(() => current.abort(), 8500);
@@ -181,13 +185,16 @@ async function searchStores(term) {
     const stores = (data.storeData || []).filter(
       (item) => item.store_name && item.shop_collection_handle,
     );
-    results.replaceChildren(...stores.map(storeLink));
-    message.textContent = stores.length
-      ? stores.length + (stores.length === 1 ? ' store found' : ' stores found')
-      : 'No matching stores. Try a shorter name or check your organizer’s link.';
+    results.replaceChildren(...stores.slice(0, 5).map(storeLink));
+    message.textContent =
+      stores.length >= 5
+        ? 'Showing five matches. Type more of the name to narrow your search.'
+        : stores.length
+          ? stores.length + (stores.length === 1 ? ' store found' : ' stores found')
+          : 'No matching stores. Try a shorter name or check your organizer’s link.';
   } catch {
     if (current === request)
-      message.textContent = 'Search is unavailable right now. Try again or use the directory below.';
+      message.textContent = 'Search is unavailable right now. Call 1-800-239-9948 for help.';
   } finally {
     clearTimeout(timeout);
   }
@@ -197,8 +204,8 @@ query.addEventListener('input', () => {
   stopSearch();
   results.replaceChildren();
   const term = query.value.trim();
-  if (term.length < 2) {
-    message.textContent = term ? 'Enter at least two letters.' : '';
+  if (!/[\p{L}\p{N}]{3}/u.test(term) || /[%_*\\]/.test(term)) {
+    message.textContent = term ? 'Enter at least three consecutive letters or numbers.' : '';
     return;
   }
   message.textContent = 'Searching…';
@@ -268,3 +275,10 @@ function watchSections() {
 }
 watchSections();
 window.addEventListener('resize', watchSections);
+
+query.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    finder.close();
+  }
+});
