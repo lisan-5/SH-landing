@@ -29,7 +29,7 @@
   --secondary: #504957;
   --rule: #29153f21;
   --paper: #fcfbf9;
-  --sheet: var(--imprint,url(assets/plain.webp));
+  --sheet: var(--imprint, url(assets/plain.webp));
   --position: 0 100%;
   --gutter: clamp(10px, 1.15vw, 25px);
   --display: Merch, Inter, sans-serif;
@@ -1021,4 +1021,40 @@ footer button:hover {
   border-top: 1px solid var(--rule);
   padding: 1.9em 0 1.2em;
   font-size: 0.9em;
+}
+
+.motion-switch {
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 12px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fffcf5;
+  color: #321946;
+  border: 1px solid #32194630;
+  border-radius: 32px;
+  font:
+    600 12px/1.4 system-ui,
+    sans-serif;
+  text-decoration: none;
+}
+.motion-switch::before {
+  content: '';
+  border-left: 9px solid currentColor;
+  border-block: 6px solid transparent;
+}
+.in-motion .motion-switch::before {
+  width: 3px;
+  height: 12px;
+  border: 0;
+  border-inline: 3px solid currentColor;
+  box-sizing: content-box;
+}
+.motion-switch:hover,
+.motion-switch:focus-visible {
+  background: #321946;
+  color: white;
 }
